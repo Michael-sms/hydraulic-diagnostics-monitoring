@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv-b0/
+outputs/verify-b0/
 
 # Raw/public data and regenerable caches
 data/raw/

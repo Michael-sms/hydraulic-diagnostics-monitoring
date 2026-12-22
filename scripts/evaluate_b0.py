@@ -163,6 +163,11 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=PROCESSED_DIR / "manifest.csv")
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
     parser.add_argument("--models-dir", type=Path, default=MODELS_DIR)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Write validation predictions, metrics and alarms to this directory",
+    )
     parser.add_argument("--final-test", action="store_true")
     parser.add_argument(
         "--rerun-final-test",
@@ -170,6 +175,8 @@ def main() -> int:
         help="explicitly allow replacing an existing final-test record",
     )
     args = parser.parse_args()
+    if args.output_dir is not None and args.split != "val":
+        parser.error("--output-dir is only available for validation")
     started_wall = now_iso()
     started = time.perf_counter()
 
@@ -251,10 +258,12 @@ def main() -> int:
     )
 
     # ---- persistence -------------------------------------------------
-    predictions_path = PREDICTIONS_DIR / f"predictions_b0_{args.split}.csv"
-    metrics_path = METRICS_DIR / f"metrics_b0_{args.split}.json"
-    alarms_path = ALARMS_DIR / f"alarms_b0_{args.split}.json"
-    alarms_csv_path = ALARMS_DIR / f"alarms_b0_{args.split}.csv"
+    if args.output_dir is not None:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+    predictions_path = (args.output_dir or PREDICTIONS_DIR) / f"predictions_b0_{args.split}.csv"
+    metrics_path = (args.output_dir or METRICS_DIR) / f"metrics_b0_{args.split}.json"
+    alarms_path = (args.output_dir or ALARMS_DIR) / f"alarms_b0_{args.split}.json"
+    alarms_csv_path = (args.output_dir or ALARMS_DIR) / f"alarms_b0_{args.split}.csv"
     predictions.to_csv(predictions_path, index=False, encoding="utf-8-sig")
 
     data_version_path = PROCESSED_DIR / "data_version.json"

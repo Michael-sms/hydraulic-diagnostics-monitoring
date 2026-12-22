@@ -13,8 +13,14 @@ B1/B2 由乙负责，目前尚未提供；最后一张 B0/B1/B2 对照表等乙�
 
 ## 环境与数据
 
+在项目根目录用 Python 3.12 创建独立环境。先检查 `python --version`；
+若指向其他版本，请将第一条命令里的 `python` 换成 Python 3.12 的可执行文件路径。
+已有的 Python 3.13 `.venv` 不适用于这份锁定依赖。
+
 ```powershell
-python -m pip install -r requirements.txt
+python -m venv .venv-b0
+.\.venv-b0\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-b0\Scripts\python.exe -m pip check
 ```
 
 实际运行环境：Python 3.12.3，numpy 1.26.4，pandas 2.2.2，scikit-learn 1.5.1，
@@ -167,6 +173,20 @@ python scripts/download_data.py
 | `compare_schemes.py` | 合并 B0/B1/B2 对照表 |
 
 ## 运行顺序
+
+如果是成员乙复核甲已交付的 B0，在有数据缓存、划分清单和模型的情况下，可以直接用交付模型重新预测验证集。
+
+```powershell
+$b0Python = ".\.venv-b0\Scripts\python.exe"
+& $b0Python -m pytest -q tests
+& $b0Python scripts/evaluate_b0.py --split val --conditions original noise005 noise010 mask_fs1 mask_fs1_fs2 --output-dir outputs/verify-b0
+```
+
+将新生成的 `outputs/verify-b0/metrics_b0_val.json` 中的 `metrics` 与交付的
+`outputs/metrics/metrics_b0_val.json` 对比。运行时间等 `meta` 字段会变化。
+原始输入下，518 个验证周期的 10/30/60 秒平均 Macro-F1 约为
+0.8757 / 0.8574 / 0.8701，严格联合准确率约为 0.6274 / 0.5830 / 0.6042。
+选择 B1/B2 时以验证集失败分析 `outputs/analysis/failure_analysis.md` 为依据。
 
 在新副本中从数据开始复现：
 
