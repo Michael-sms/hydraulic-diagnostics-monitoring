@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Raw/public data and regenerable caches
+data/raw/
+data/cache/
+data/_download/
+outputs/features/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+

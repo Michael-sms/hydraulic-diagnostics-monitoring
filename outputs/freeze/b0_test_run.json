@@ -1,0 +1,11 @@
+{
+  "scheme": "B0",
+  "test_evaluation_finished_at": "2026-12-15T19:00:21+08:00",
+  "freeze_sha256": "9adaf23de8622fa03a285c73fcd14f2886e58e46d0978c245c435e0d51608695",
+  "config_sha256": "d8187835d0f387f03248ad2b535053db3c5174e0e329cea117e30cfbc1838a8c",
+  "predictions_sha256": "c0830053134238f6651a424ee7febd44ea9e3ab5d6b611f4afc77983ab5d4cf6",
+  "metrics_sha256": "d6e049e5f34eaea64e61cd570d404f60a56364663828f3dffa0a8252a8c94674",
+  "alarms_sha256": "85622af395a6661bee2273201eda2b9b623c70b905a69cfb76038c984c06f850",
+  "test_evaluations_recorded": 1,
+  "note": "This marker records the final held-out test evaluation. All model/feature/preprocessing parameters were frozen first."
+}

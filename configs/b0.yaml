@@ -1,0 +1,33 @@
+# B0 baseline configuration.
+# Feature family, four-forest structure, seed and remaining settings were fixed
+# before validation; only max_features was selected on validation (see below).
+seed: 2026
+budgets: [10, 30, 60]
+
+features:
+  stats: [mean, std, min, max, rms, trend]
+  include_missing_indicators: true
+
+preprocessing:
+  # A channel whose median within-cycle standard deviation in the training
+  # split is below this floor is recorded as near-constant.  Degenerate
+  # features additionally get a unit standardization scale.
+  near_constant_abs_tol: 1.0e-8
+  near_constant_rel_tol: 1.0e-8
+  degenerate_scale_tol: 1.0e-12
+
+model:
+  type: random_forest
+  n_estimators: 300
+  # Validation-only selection from {sqrt, 0.3, 0.4, 0.5, none}; see
+  # scripts/select_b0_max_features.py and
+  # outputs/analysis/b0_validation_model_selection.json.
+  # 0.5 is a fraction of the 168 model-input columns.  The 84 missing
+  # indicators are all zero on complete training cycles, so "sqrt" of 168
+  # would waste many split candidates on constant columns.
+  max_features: 0.5
+  min_samples_leaf: 1
+  max_depth: null
+  class_weight: null
+  n_jobs: 4
+  random_state: 2026

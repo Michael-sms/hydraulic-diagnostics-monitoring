@@ -1,0 +1,533 @@
+{
+  "created_at": "2026-12-15T19:11:00+08:00",
+  "finished_at": "2026-12-15T19:11:17+08:00",
+  "scope": "validation split only (518 cycles); test labels and test signals were not used",
+  "n_cycles": 518,
+  "tamper_method": "replace all raw samples strictly after the cutoff with deterministic Gaussian values shifted far from the original channel distribution; the same cycle prefix is left byte-for-byte unchanged",
+  "missing_compensation_method": "FS1 is masked for the complete cycle via a boolean missing mask; the preprocessor applies training-fold medians and appends six missing indicators for the channel",
+  "checks": [
+    {
+      "case": "original_tamper_after_10s",
+      "cutoff_seconds": 10,
+      "n_cycles": 518,
+      "invariant_checks": [
+        {
+          "budget_seconds": 10,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        }
+      ],
+      "sensitivity_demonstration": [
+        {
+          "budget_seconds": 30,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 1039,
+            "max_abs_proba_diff": 0.99,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.7033333333333334
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.7866666666666666
+              },
+              "pump": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.99
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.8866666666666667
+              }
+            }
+          }
+        },
+        {
+          "budget_seconds": 60,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 1005,
+            "max_abs_proba_diff": 0.9833333333333334,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.6366666666666667
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.8366666666666667
+              },
+              "pump": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.9833333333333334
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.9166666666666667
+              }
+            }
+          }
+        }
+      ],
+      "alarm_state_checks": {
+        "candidate_state_equal_at_10": true,
+        "formal_alarm_possible_at_10": false,
+        "n_candidate_true_base": 1108,
+        "n_candidate_true_tampered": 1108
+      },
+      "passed": true
+    },
+    {
+      "case": "original_tamper_after_30s",
+      "cutoff_seconds": 30,
+      "n_cycles": 518,
+      "invariant_checks": [
+        {
+          "budget_seconds": 10,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        },
+        {
+          "budget_seconds": 30,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        }
+      ],
+      "sensitivity_demonstration": [
+        {
+          "budget_seconds": 60,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 914,
+            "max_abs_proba_diff": 0.9833333333333334,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.79
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.8366666666666667
+              },
+              "pump": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.9833333333333334
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.9166666666666667
+              }
+            }
+          }
+        }
+      ],
+      "alarm_state_checks": {
+        "alarm_state_equal_up_to_30": true,
+        "candidate_state_equal_at_30": true,
+        "n_alarms_at_or_before_30_base": 978,
+        "n_alarms_at_or_before_30_tampered": 978
+      },
+      "passed": true
+    },
+    {
+      "case": "fs1_masked_tamper_after_10s",
+      "cutoff_seconds": 10,
+      "n_cycles": 518,
+      "invariant_checks": [
+        {
+          "budget_seconds": 10,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        }
+      ],
+      "sensitivity_demonstration": [
+        {
+          "budget_seconds": 30,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 1594,
+            "max_abs_proba_diff": 0.89,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.7033333333333334
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.6266666666666667
+              },
+              "pump": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.6466666666666667
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.89
+              }
+            }
+          }
+        },
+        {
+          "budget_seconds": 60,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 920,
+            "max_abs_proba_diff": 0.9333333333333333,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.6366666666666667
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.7166666666666667
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.35
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.9333333333333333
+              }
+            }
+          }
+        }
+      ],
+      "alarm_state_checks": {
+        "candidate_state_equal_at_10": true,
+        "formal_alarm_possible_at_10": false,
+        "n_candidate_true_base": 1108,
+        "n_candidate_true_tampered": 1108
+      },
+      "passed": true
+    },
+    {
+      "case": "fs1_masked_tamper_after_30s",
+      "cutoff_seconds": 30,
+      "n_cycles": 518,
+      "invariant_checks": [
+        {
+          "budget_seconds": 10,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        },
+        {
+          "budget_seconds": 30,
+          "raw_features_equal": true,
+          "model_input_equal": true,
+          "prediction": {
+            "labels_equal": true,
+            "n_label_mismatches": 0,
+            "max_abs_proba_diff": 0.0,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "valve": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              },
+              "accumulator": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.0
+              }
+            }
+          }
+        }
+      ],
+      "sensitivity_demonstration": [
+        {
+          "budget_seconds": 60,
+          "features_changed": true,
+          "model_input_changed": true,
+          "prediction": {
+            "labels_equal": false,
+            "n_label_mismatches": 838,
+            "max_abs_proba_diff": 0.93,
+            "by_component": {
+              "cooler": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.79
+              },
+              "valve": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.7166666666666667
+              },
+              "pump": {
+                "label_arrays_equal": true,
+                "max_abs_proba_diff": 0.2633333333333333
+              },
+              "accumulator": {
+                "label_arrays_equal": false,
+                "max_abs_proba_diff": 0.93
+              }
+            }
+          }
+        }
+      ],
+      "alarm_state_checks": {
+        "alarm_state_equal_up_to_30": true,
+        "candidate_state_equal_at_30": true,
+        "n_alarms_at_or_before_30_base": 864,
+        "n_alarms_at_or_before_30_tampered": 864
+      },
+      "passed": true
+    }
+  ],
+  "replay_speed_check": {
+    "speeds": [
+      1.0,
+      4.0,
+      16.0
+    ],
+    "n_cycles": 20,
+    "method": "virtual replay scheduler: replay speed affects only the planned wall-clock wait; features/models are evaluated from source-time prefixes, and first alarm times are source-cycle seconds",
+    "per_cycle": [
+      {
+        "cycle_id": 1,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 2,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 3,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 4,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 5,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 6,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 7,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 8,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 9,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 10,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 11,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 12,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 13,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 14,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 15,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 16,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 17,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 18,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 19,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      },
+      {
+        "cycle_id": 20,
+        "labels_equal_across_speeds": true,
+        "alarms_equal_across_speeds": true
+      }
+    ],
+    "passed": true
+  },
+  "csv_cross_check_mismatch_by_budget": {
+    "10": 0,
+    "30": 0,
+    "60": 0
+  },
+  "passed": true,
+  "notes": [
+    "For each tampered run, outputs at and before the cutoff are compared exactly: raw features, model input (after imputation/standardization), labels, probabilities and alarm state.",
+    "Outputs after the cutoff are also counted and changed, demonstrating that the tamper is effective; they are not part of the invariance requirement.",
+    "Replay-rate waiting is virtual in this automated check to avoid a 60 s wall-clock run; no prediction or feature function receives the speed value."
+  ]
+}

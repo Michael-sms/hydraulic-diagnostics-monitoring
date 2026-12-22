@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-15T18:50:34+08:00",
+  "scope": "training and validation splits only; no test data",
+  "candidate_max_features": [
+    "sqrt",
+    "0.3",
+    "0.4",
+    "0.5",
+    "none"
+  ],
+  "fixed_settings": {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "random_state": 2026,
+    "models": "four independent random forests per budget"
+  },
+  "criterion": "maximise the mean of the three budget-level average Macro-F1 values on validation; use one shared max_features value for all three budgets to keep the baseline simple",
+  "results": {
+    "sqrt": {
+      "mean_across_budgets": 0.7921961485765713,
+      "by_budget": {
+        "10": 0.8385994145761686,
+        "30": 0.7762844473354668,
+        "60": 0.7617045838180787
+      }
+    },
+    "0.3": {
+      "mean_across_budgets": 0.8630095213595363,
+      "by_budget": {
+        "10": 0.8725735145924602,
+        "30": 0.8643639599526213,
+        "60": 0.8520910895335274
+      }
+    },
+    "0.4": {
+      "mean_across_budgets": 0.8669970166356894,
+      "by_budget": {
+        "10": 0.8737460167811214,
+        "30": 0.8629878599418879,
+        "60": 0.8642571731840587
+      }
+    },
+    "0.5": {
+      "mean_across_budgets": 0.8677144857417461,
+      "by_budget": {
+        "10": 0.8756727844195947,
+        "30": 0.8573787645001723,
+        "60": 0.8700919083054712
+      }
+    },
+    "none": {
+      "mean_across_budgets": 0.8501075887559013,
+      "by_budget": {
+        "10": 0.8654888760052606,
+        "30": 0.8207851744276016,
+        "60": 0.8640487158348417
+      }
+    }
+  },
+  "selected_max_features": "0.5",
+  "selection_note": "0.5 is a fraction of the 168-column model input.  The 84 raw features are complemented by 84 missing indicators that are all zero on the complete training set; using sqrt(168) would often draw mostly uninformative indicator columns in a split.  The validation grid shows the benefit and 0.5 is also the simplest setting that handles the inflated width; it was not chosen from test results."
+}

@@ -1,0 +1,98 @@
+{
+  "seed": 2026,
+  "noise_base": "independent standard-normal z per (cycle_id, channel); noise005 = 0.05 * train_channel_std * z; noise010 = 0.10 * train_channel_std * z",
+  "noise_seed_key": [
+    "seed",
+    "cycle_id",
+    "channel_index"
+  ],
+  "train_channel_std": {
+    "PS1": 16.189934128195375,
+    "PS2": 48.16969886208918,
+    "PS3": 0.9298966254272065,
+    "PS4": 4.538867541385934,
+    "PS5": 0.5238637834970684,
+    "PS6": 0.49969874138137865,
+    "EPS1": 218.01967943657502,
+    "FS1": 3.218789383689529,
+    "FS2": 0.4145609053598822,
+    "TS1": 7.311627029061306,
+    "TS2": 6.744660969953808,
+    "TS3": 6.836978694921489,
+    "TS4": 7.402958482685536,
+    "VS1": 0.0749521526053059
+  },
+  "conditions": {
+    "original": {
+      "display": "原始输入",
+      "noise_factor": 0.0,
+      "masked_channels": [],
+      "quality": "complete",
+      "channel_sigma": {}
+    },
+    "noise005": {
+      "display": "0.05σ 高斯噪声",
+      "noise_factor": 0.05,
+      "masked_channels": [],
+      "quality": "noise:0.05sigma",
+      "channel_sigma": {
+        "PS1": 0.8094967064097688,
+        "PS2": 2.408484943104459,
+        "PS3": 0.04649483127136033,
+        "PS4": 0.2269433770692967,
+        "PS5": 0.026193189174853422,
+        "PS6": 0.024984937069068933,
+        "EPS1": 10.900983971828751,
+        "FS1": 0.16093946918447646,
+        "FS2": 0.020728045267994114,
+        "TS1": 0.3655813514530653,
+        "TS2": 0.3372330484976904,
+        "TS3": 0.3418489347460745,
+        "TS4": 0.37014792413427683,
+        "VS1": 0.003747607630265295
+      }
+    },
+    "noise010": {
+      "display": "0.10σ 高斯噪声",
+      "noise_factor": 0.1,
+      "masked_channels": [],
+      "quality": "noise:0.10sigma",
+      "channel_sigma": {
+        "PS1": 1.6189934128195376,
+        "PS2": 4.816969886208918,
+        "PS3": 0.09298966254272066,
+        "PS4": 0.4538867541385934,
+        "PS5": 0.052386378349706844,
+        "PS6": 0.04996987413813787,
+        "EPS1": 21.801967943657502,
+        "FS1": 0.3218789383689529,
+        "FS2": 0.04145609053598823,
+        "TS1": 0.7311627029061306,
+        "TS2": 0.6744660969953808,
+        "TS3": 0.683697869492149,
+        "TS4": 0.7402958482685537,
+        "VS1": 0.00749521526053059
+      }
+    },
+    "mask_fs1": {
+      "display": "屏蔽 FS1",
+      "noise_factor": 0.0,
+      "masked_channels": [
+        "FS1"
+      ],
+      "quality": "masked:FS1",
+      "channel_sigma": {}
+    },
+    "mask_fs1_fs2": {
+      "display": "屏蔽 FS1+FS2",
+      "noise_factor": 0.0,
+      "masked_channels": [
+        "FS1",
+        "FS2"
+      ],
+      "quality": "masked:FS1;FS2",
+      "channel_sigma": {}
+    }
+  },
+  "note": "sigma for each channel is 0.05 or 0.10 times that channel's training-set standard deviation (all 1,128 training cycles, full 60 s)"
+}

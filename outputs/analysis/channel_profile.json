@@ -1,0 +1,467 @@
+{
+  "created_at": "2026-12-15T18:34:19+08:00",
+  "scope": "training split (1,128 cycles, full 60 s)",
+  "channels": {
+    "PS1": {
+      "file": "PS1.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 139.17999267578125,
+      "max": 191.8699951171875,
+      "mean": 160.5025698464396,
+      "std": 16.189934128195375,
+      "median_within_cycle_std": 14.75329959512537,
+      "median_within_cycle_range": 47.599998474121094
+    },
+    "PS2": {
+      "file": "PS2.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 0.0,
+      "max": 167.77000427246094,
+      "mean": 109.36997046620994,
+      "std": 48.16969886208918,
+      "median_within_cycle_std": 46.64393861780907,
+      "median_within_cycle_range": 166.67999267578125
+    },
+    "PS3": {
+      "file": "PS3.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 0.0,
+      "max": 13.093999862670898,
+      "mean": 1.739670313596952,
+      "std": 0.9298966254272065,
+      "median_within_cycle_std": 0.880023452671465,
+      "median_within_cycle_range": 10.586000442504883
+    },
+    "PS4": {
+      "file": "PS4.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 0.0,
+      "max": 10.251999855041504,
+      "mean": 2.9020228214476407,
+      "std": 4.538867541385934,
+      "median_within_cycle_std": 0.0,
+      "median_within_cycle_range": 0.0
+    },
+    "PS5": {
+      "file": "PS5.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 8.317999839782715,
+      "max": 10.01200008392334,
+      "mean": 9.152365720424386,
+      "std": 0.5238637834970684,
+      "median_within_cycle_std": 0.021994568051533245,
+      "median_within_cycle_range": 0.11299991607666016
+    },
+    "PS6": {
+      "file": "PS6.txt",
+      "fs": 100,
+      "unit": "bar",
+      "physical": "压力",
+      "min": 8.267999649047852,
+      "max": 9.888999938964844,
+      "mean": 9.068786235654748,
+      "std": 0.49969874138137865,
+      "median_within_cycle_std": 0.022026865093726908,
+      "median_within_cycle_range": 0.11600017547607422
+    },
+    "EPS1": {
+      "file": "EPS1.txt",
+      "fs": 100,
+      "unit": "W",
+      "physical": "电机功率",
+      "min": 2165.800048828125,
+      "max": 2995.199951171875,
+      "mean": 2497.613750056923,
+      "std": 218.01967943657502,
+      "median_within_cycle_std": 196.47586092335968,
+      "median_within_cycle_range": 639.0
+    },
+    "FS1": {
+      "file": "FS1.txt",
+      "fs": 10,
+      "unit": "L/min",
+      "physical": "体积流量",
+      "min": 0.0,
+      "max": 20.479000091552734,
+      "mean": 6.16480382328711,
+      "std": 3.218789383689529,
+      "median_within_cycle_std": 2.9850916963775838,
+      "median_within_cycle_range": 20.323999404907227
+    },
+    "FS2": {
+      "file": "FS2.txt",
+      "fs": 10,
+      "unit": "L/min",
+      "physical": "体积流量",
+      "min": 8.763999938964844,
+      "max": 10.263999938964844,
+      "mean": 9.654688862628406,
+      "std": 0.4145609053598822,
+      "median_within_cycle_std": 0.015207459091382363,
+      "median_within_cycle_range": 0.09800052642822266
+    },
+    "TS1": {
+      "file": "TS1.txt",
+      "fs": 1,
+      "unit": "°C",
+      "physical": "温度",
+      "min": 35.077999114990234,
+      "max": 58.132999420166016,
+      "mean": 45.350533310854125,
+      "std": 7.311627029061306,
+      "median_within_cycle_std": 0.1924001407577591,
+      "median_within_cycle_range": 0.6639995574951172
+    },
+    "TS2": {
+      "file": "TS2.txt",
+      "fs": 1,
+      "unit": "°C",
+      "physical": "温度",
+      "min": 40.882999420166016,
+      "max": 61.933998107910156,
+      "mean": 50.30309917210969,
+      "std": 6.744660969953808,
+      "median_within_cycle_std": 0.10609495070469245,
+      "median_within_cycle_range": 0.3400001525878906
+    },
+    "TS3": {
+      "file": "TS3.txt",
+      "fs": 1,
+      "unit": "°C",
+      "physical": "温度",
+      "min": 38.32400131225586,
+      "max": 59.53900146484375,
+      "mean": 47.61408060036653,
+      "std": 6.836978694921489,
+      "median_within_cycle_std": 0.07002684741725321,
+      "median_within_cycle_range": 0.25349998474121094
+    },
+    "TS4": {
+      "file": "TS4.txt",
+      "fs": 1,
+      "unit": "°C",
+      "physical": "温度",
+      "min": 30.44099998474121,
+      "max": 53.14500045776367,
+      "mean": 40.67564297683414,
+      "std": 7.402958482685536,
+      "median_within_cycle_std": 0.03543407245187212,
+      "median_within_cycle_range": 0.125
+    },
+    "VS1": {
+      "file": "VS1.txt",
+      "fs": 1,
+      "unit": "mm/s",
+      "physical": "振动速度指标",
+      "min": 0.48500001430511475,
+      "max": 1.5149999856948853,
+      "mean": 0.6115515809004188,
+      "std": 0.0749521526053059,
+      "median_within_cycle_std": 0.032713895162478676,
+      "median_within_cycle_range": 0.12699997425079346
+    }
+  },
+  "near_constant_by_budget": {
+    "10": {
+      "budget_seconds": 10,
+      "near_constant_channels": [
+        "PS4"
+      ],
+      "near_constant_stats": {
+        "PS1": {
+          "median_within_cycle_std": 9.139920036485659,
+          "median_abs_mean": 187.4782763671875,
+          "threshold": 1.874782763671875e-06,
+          "near_constant": false
+        },
+        "PS2": {
+          "median_within_cycle_std": 32.47405973724089,
+          "median_abs_mean": 8.78420648129331,
+          "threshold": 8.78420648129331e-08,
+          "near_constant": false
+        },
+        "PS3": {
+          "median_within_cycle_std": 1.3425845563755936,
+          "median_abs_mean": 0.3103905006349087,
+          "threshold": 1e-08,
+          "near_constant": false
+        },
+        "PS4": {
+          "median_within_cycle_std": 0.0,
+          "median_abs_mean": 0.0,
+          "threshold": 1e-08,
+          "near_constant": true
+        },
+        "PS5": {
+          "median_within_cycle_std": 0.02145177864261442,
+          "median_abs_mean": 9.107990489006042,
+          "threshold": 9.107990489006042e-08,
+          "near_constant": false
+        },
+        "PS6": {
+          "median_within_cycle_std": 0.021582384102212505,
+          "median_abs_mean": 9.023601500988008,
+          "threshold": 9.023601500988007e-08,
+          "near_constant": false
+        },
+        "EPS1": {
+          "median_within_cycle_std": 132.01161590039953,
+          "median_abs_mean": 2844.8735227050784,
+          "threshold": 2.8448735227050783e-05,
+          "near_constant": false
+        },
+        "FS1": {
+          "median_within_cycle_std": 3.4811398442550128,
+          "median_abs_mean": 0.8618550052371574,
+          "threshold": 1e-08,
+          "near_constant": false
+        },
+        "FS2": {
+          "median_within_cycle_std": 0.014552780808740416,
+          "median_abs_mean": 9.687779998779298,
+          "threshold": 9.687779998779299e-08,
+          "near_constant": false
+        },
+        "TS1": {
+          "median_within_cycle_std": 0.15127463641254116,
+          "median_abs_mean": 44.77449970245361,
+          "threshold": 4.477449970245361e-07,
+          "near_constant": false
+        },
+        "TS2": {
+          "median_within_cycle_std": 0.07919322724136951,
+          "median_abs_mean": 49.84960041046143,
+          "threshold": 4.984960041046143e-07,
+          "near_constant": false
+        },
+        "TS3": {
+          "median_within_cycle_std": 0.01575073181694696,
+          "median_abs_mean": 47.154299354553224,
+          "threshold": 4.7154299354553226e-07,
+          "near_constant": false
+        },
+        "TS4": {
+          "median_within_cycle_std": 0.01297743616221557,
+          "median_abs_mean": 40.5074504852295,
+          "threshold": 4.05074504852295e-07,
+          "near_constant": false
+        },
+        "VS1": {
+          "median_within_cycle_std": 0.023783713352083312,
+          "median_abs_mean": 0.6652500003576278,
+          "threshold": 1e-08,
+          "near_constant": false
+        }
+      },
+      "degenerate_features": [
+        "PS2_min",
+        "PS3_min",
+        "FS1_min"
+      ]
+    },
+    "30": {
+      "budget_seconds": 30,
+      "near_constant_channels": [
+        "PS4"
+      ],
+      "near_constant_stats": {
+        "PS1": {
+          "median_within_cycle_std": 19.23340038154481,
+          "median_abs_mean": 162.53708699035644,
+          "threshold": 1.6253708699035644e-06,
+          "near_constant": false
+        },
+        "PS2": {
+          "median_within_cycle_std": 57.82630688260403,
+          "median_abs_mean": 85.74694159137877,
+          "threshold": 8.574694159137878e-07,
+          "near_constant": false
+        },
+        "PS3": {
+          "median_within_cycle_std": 1.1494676480605455,
+          "median_abs_mean": 1.4837896629242846,
+          "threshold": 1.4837896629242847e-08,
+          "near_constant": false
+        },
+        "PS4": {
+          "median_within_cycle_std": 0.0,
+          "median_abs_mean": 0.0,
+          "threshold": 1e-08,
+          "near_constant": true
+        },
+        "PS5": {
+          "median_within_cycle_std": 0.022607526629619797,
+          "median_abs_mean": 9.107056991895039,
+          "threshold": 9.107056991895039e-08,
+          "near_constant": false
+        },
+        "PS6": {
+          "median_within_cycle_std": 0.022757419575685174,
+          "median_abs_mean": 9.022497493108114,
+          "threshold": 9.022497493108114e-08,
+          "near_constant": false
+        },
+        "EPS1": {
+          "median_within_cycle_std": 256.8109444067064,
+          "median_abs_mean": 2520.918085123698,
+          "threshold": 2.520918085123698e-05,
+          "near_constant": false
+        },
+        "FS1": {
+          "median_within_cycle_std": 3.835614340810583,
+          "median_abs_mean": 5.3352166749670875,
+          "threshold": 5.335216674967088e-08,
+          "near_constant": false
+        },
+        "FS2": {
+          "median_within_cycle_std": 0.016007822007298007,
+          "median_abs_mean": 9.685934977531433,
+          "threshold": 9.685934977531434e-08,
+          "near_constant": false
+        },
+        "TS1": {
+          "median_within_cycle_std": 0.15564140296142315,
+          "median_abs_mean": 44.78791643778483,
+          "threshold": 4.478791643778483e-07,
+          "near_constant": false
+        },
+        "TS2": {
+          "median_within_cycle_std": 0.07155889548677549,
+          "median_abs_mean": 49.80800018310547,
+          "threshold": 4.980800018310548e-07,
+          "near_constant": false
+        },
+        "TS3": {
+          "median_within_cycle_std": 0.06699798478853372,
+          "median_abs_mean": 47.23019981384277,
+          "threshold": 4.7230199813842774e-07,
+          "near_constant": false
+        },
+        "TS4": {
+          "median_within_cycle_std": 0.028660454687351553,
+          "median_abs_mean": 40.5131830851237,
+          "threshold": 4.0513183085123703e-07,
+          "near_constant": false
+        },
+        "VS1": {
+          "median_within_cycle_std": 0.03674113529281184,
+          "median_abs_mean": 0.620383334159851,
+          "threshold": 1e-08,
+          "near_constant": false
+        }
+      },
+      "degenerate_features": [
+        "PS2_min",
+        "PS3_min",
+        "FS1_min"
+      ]
+    },
+    "60": {
+      "budget_seconds": 60,
+      "near_constant_channels": [
+        "PS4"
+      ],
+      "near_constant_stats": {
+        "PS1": {
+          "median_within_cycle_std": 14.75329959512537,
+          "median_abs_mean": 158.90065157699587,
+          "threshold": 1.5890065157699586e-06,
+          "near_constant": false
+        },
+        "PS2": {
+          "median_within_cycle_std": 46.64393861780907,
+          "median_abs_mean": 107.6046285670939,
+          "threshold": 1.076046285670939e-06,
+          "near_constant": false
+        },
+        "PS3": {
+          "median_within_cycle_std": 0.880023452671465,
+          "median_abs_mean": 1.7853506594991777,
+          "threshold": 1.7853506594991776e-08,
+          "near_constant": false
+        },
+        "PS4": {
+          "median_within_cycle_std": 0.0,
+          "median_abs_mean": 0.0,
+          "threshold": 1e-08,
+          "near_constant": true
+        },
+        "PS5": {
+          "median_within_cycle_std": 0.021994568051533245,
+          "median_abs_mean": 9.11165749192238,
+          "threshold": 9.111657491922379e-08,
+          "near_constant": false
+        },
+        "PS6": {
+          "median_within_cycle_std": 0.022026865093726908,
+          "median_abs_mean": 9.027360076745351,
+          "threshold": 9.027360076745351e-08,
+          "near_constant": false
+        },
+        "EPS1": {
+          "median_within_cycle_std": 196.47586092335968,
+          "median_abs_mean": 2475.3972268676757,
+          "threshold": 2.4753972268676758e-05,
+          "near_constant": false
+        },
+        "FS1": {
+          "median_within_cycle_std": 2.9850916963775838,
+          "median_abs_mean": 6.513258330625346,
+          "threshold": 6.513258330625346e-08,
+          "near_constant": false
+        },
+        "FS2": {
+          "median_within_cycle_std": 0.015207459091382363,
+          "median_abs_mean": 9.690520810286204,
+          "threshold": 9.690520810286203e-08,
+          "near_constant": false
+        },
+        "TS1": {
+          "median_within_cycle_std": 0.1924001407577591,
+          "median_abs_mean": 44.94122489293416,
+          "threshold": 4.494122489293416e-07,
+          "near_constant": false
+        },
+        "TS2": {
+          "median_within_cycle_std": 0.10609495070469245,
+          "median_abs_mean": 49.88778340021769,
+          "threshold": 4.988778340021769e-07,
+          "near_constant": false
+        },
+        "TS3": {
+          "median_within_cycle_std": 0.07002684741725321,
+          "median_abs_mean": 47.181533336639404,
+          "threshold": 4.7181533336639406e-07,
+          "near_constant": false
+        },
+        "TS4": {
+          "median_within_cycle_std": 0.03543407245187212,
+          "median_abs_mean": 40.53075819015503,
+          "threshold": 4.053075819015503e-07,
+          "near_constant": false
+        },
+        "VS1": {
+          "median_within_cycle_std": 0.032713895162478676,
+          "median_abs_mean": 0.6070916642745336,
+          "threshold": 1e-08,
+          "near_constant": false
+        }
+      },
+      "degenerate_features": [
+        "PS2_min",
+        "PS3_min",
+        "FS1_min"
+      ]
+    }
+  }
+}

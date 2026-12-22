@@ -1,0 +1,2577 @@
+{
+  "created_at": "2026-12-15T20:49:50+08:00",
+  "scope": "validation (518 cycles); 60 s primary; no test labels used for this analysis",
+  "metrics_by_budget": {
+    "10": {
+      "average_macro_f1": 0.8756727844195947,
+      "strict_joint_accuracy": 0.6274131274131274,
+      "component_macro_f1": {
+        "cooler": 0.8112793723766725,
+        "valve": 0.9914748508098892,
+        "pump": 0.906395063230668,
+        "accumulator": 0.7935418512611495
+      },
+      "component_accuracy": {
+        "cooler": 0.7837837837837838,
+        "valve": 0.9961389961389961,
+        "pump": 0.9266409266409267,
+        "accumulator": 0.862934362934363
+      }
+    },
+    "30": {
+      "average_macro_f1": 0.8573787645001723,
+      "strict_joint_accuracy": 0.583011583011583,
+      "component_macro_f1": {
+        "cooler": 0.8114458136822353,
+        "valve": 0.7970109984965672,
+        "pump": 0.9584960017394245,
+        "accumulator": 0.8625622440824621
+      },
+      "component_accuracy": {
+        "cooler": 0.7857142857142857,
+        "valve": 0.8667953667953668,
+        "pump": 0.971042471042471,
+        "accumulator": 0.9015444015444015
+      }
+    },
+    "60": {
+      "average_macro_f1": 0.8700919083054712,
+      "strict_joint_accuracy": 0.6042471042471043,
+      "component_macro_f1": {
+        "cooler": 0.8031157938559055,
+        "valve": 0.8693050956236956,
+        "pump": 0.97250962791697,
+        "accumulator": 0.8354371158253135
+      },
+      "component_accuracy": {
+        "cooler": 0.7760617760617761,
+        "valve": 0.9015444015444015,
+        "pump": 0.9787644787644788,
+        "accumulator": 0.8822393822393823
+      }
+    }
+  },
+  "component_confusion_60s": {
+    "cooler": {
+      "labels": [
+        100,
+        20,
+        3
+      ],
+      "matrix": [
+        [
+          82,
+          0,
+          0
+        ],
+        [
+          0,
+          103,
+          0
+        ],
+        [
+          5,
+          111,
+          217
+        ]
+      ]
+    },
+    "valve": {
+      "labels": [
+        100,
+        90,
+        80,
+        73
+      ],
+      "matrix": [
+        [
+          286,
+          22,
+          0,
+          0
+        ],
+        [
+          17,
+          47,
+          5,
+          1
+        ],
+        [
+          0,
+          2,
+          47,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          87
+        ]
+      ]
+    },
+    "pump": {
+      "labels": [
+        0,
+        1,
+        2
+      ],
+      "matrix": [
+        [
+          287,
+          5,
+          0
+        ],
+        [
+          0,
+          112,
+          2
+        ],
+        [
+          0,
+          4,
+          108
+        ]
+      ]
+    },
+    "accumulator": {
+      "labels": [
+        130,
+        115,
+        100,
+        90
+      ],
+      "matrix": [
+        [
+          268,
+          17,
+          2,
+          7
+        ],
+        [
+          0,
+          68,
+          3,
+          0
+        ],
+        [
+          0,
+          12,
+          55,
+          5
+        ],
+        [
+          0,
+          0,
+          15,
+          66
+        ]
+      ]
+    }
+  },
+  "top_confusion_pairs_60s": [
+    {
+      "component": "cooler",
+      "true_label": 3,
+      "predicted_label": 20,
+      "count": 111,
+      "true_support": 333,
+      "rate_within_true_class": 0.3333333333333333
+    },
+    {
+      "component": "valve",
+      "true_label": 100,
+      "predicted_label": 90,
+      "count": 22,
+      "true_support": 308,
+      "rate_within_true_class": 0.07142857142857142
+    },
+    {
+      "component": "valve",
+      "true_label": 90,
+      "predicted_label": 100,
+      "count": 17,
+      "true_support": 70,
+      "rate_within_true_class": 0.24285714285714285
+    },
+    {
+      "component": "accumulator",
+      "true_label": 130,
+      "predicted_label": 115,
+      "count": 17,
+      "true_support": 294,
+      "rate_within_true_class": 0.05782312925170068
+    },
+    {
+      "component": "accumulator",
+      "true_label": 90,
+      "predicted_label": 100,
+      "count": 15,
+      "true_support": 81,
+      "rate_within_true_class": 0.18518518518518517
+    },
+    {
+      "component": "accumulator",
+      "true_label": 100,
+      "predicted_label": 115,
+      "count": 12,
+      "true_support": 72,
+      "rate_within_true_class": 0.16666666666666666
+    },
+    {
+      "component": "accumulator",
+      "true_label": 130,
+      "predicted_label": 90,
+      "count": 7,
+      "true_support": 294,
+      "rate_within_true_class": 0.023809523809523808
+    },
+    {
+      "component": "valve",
+      "true_label": 90,
+      "predicted_label": 80,
+      "count": 5,
+      "true_support": 70,
+      "rate_within_true_class": 0.07142857142857142
+    },
+    {
+      "component": "accumulator",
+      "true_label": 100,
+      "predicted_label": 90,
+      "count": 5,
+      "true_support": 72,
+      "rate_within_true_class": 0.06944444444444445
+    },
+    {
+      "component": "pump",
+      "true_label": 0,
+      "predicted_label": 1,
+      "count": 5,
+      "true_support": 292,
+      "rate_within_true_class": 0.017123287671232876
+    },
+    {
+      "component": "cooler",
+      "true_label": 3,
+      "predicted_label": 100,
+      "count": 5,
+      "true_support": 333,
+      "rate_within_true_class": 0.015015015015015015
+    },
+    {
+      "component": "pump",
+      "true_label": 2,
+      "predicted_label": 1,
+      "count": 4,
+      "true_support": 112,
+      "rate_within_true_class": 0.03571428571428571
+    }
+  ],
+  "worst_class_recall_60s": [
+    {
+      "component": "cooler",
+      "label": 3,
+      "recall": 0.6516516516516516,
+      "support": 333
+    },
+    {
+      "component": "valve",
+      "label": 90,
+      "recall": 0.6714285714285714,
+      "support": 70
+    },
+    {
+      "component": "accumulator",
+      "label": 100,
+      "recall": 0.7638888888888888,
+      "support": 72
+    },
+    {
+      "component": "accumulator",
+      "label": 90,
+      "recall": 0.8148148148148148,
+      "support": 81
+    },
+    {
+      "component": "accumulator",
+      "label": 130,
+      "recall": 0.9115646258503401,
+      "support": 294
+    },
+    {
+      "component": "valve",
+      "label": 100,
+      "recall": 0.9285714285714286,
+      "support": 308
+    },
+    {
+      "component": "valve",
+      "label": 80,
+      "recall": 0.94,
+      "support": 50
+    },
+    {
+      "component": "accumulator",
+      "label": 115,
+      "recall": 0.9577464788732394,
+      "support": 71
+    },
+    {
+      "component": "pump",
+      "label": 2,
+      "recall": 0.9642857142857143,
+      "support": 112
+    },
+    {
+      "component": "valve",
+      "label": 73,
+      "recall": 0.9666666666666667,
+      "support": 90
+    },
+    {
+      "component": "pump",
+      "label": 1,
+      "recall": 0.9824561403508771,
+      "support": 114
+    },
+    {
+      "component": "pump",
+      "label": 0,
+      "recall": 0.9828767123287672,
+      "support": 292
+    },
+    {
+      "component": "cooler",
+      "label": 100,
+      "recall": 1.0,
+      "support": 82
+    },
+    {
+      "component": "cooler",
+      "label": 20,
+      "recall": 1.0,
+      "support": 103
+    }
+  ],
+  "permutation_importance": {
+    "budgets": [
+      10,
+      30,
+      60
+    ],
+    "repeats": 5,
+    "definition": "Macro-F1 drop from permuting all features of one channel",
+    "rows": [
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0002508500338318731,
+        "std_macro_f1_drop": 0.0005017000676637462,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0005017000676637462,
+        "std_macro_f1_drop": 0.0006144545848479864,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0002508500338318731,
+        "std_macro_f1_drop": 0.0005017000676637462,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.1897642944832377,
+        "std_macro_f1_drop": 0.014088413286865312,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "cooler",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8112793723766725,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.7312517391673401,
+        "std_macro_f1_drop": 0.018729649777339753,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "valve",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.9914748508098892,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.23285047137734566,
+        "std_macro_f1_drop": 0.012596129858093774,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.003795240010626033,
+        "std_macro_f1_drop": 0.003401950773489897,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.0024634842181060932,
+        "std_macro_f1_drop": 0.0034112053678495504,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": -0.0011733532299824212,
+        "std_macro_f1_drop": 0.0014370583507517262,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.003834171033572775,
+        "std_macro_f1_drop": 0.002613990318483023,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": -0.0006591119439582904,
+        "std_macro_f1_drop": 0.0022032239475872364,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.3322197693545915,
+        "std_macro_f1_drop": 0.012187676443124877,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": -0.0029572542948501646,
+        "std_macro_f1_drop": 0.0026635850592030717,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.0035293215761078136,
+        "std_macro_f1_drop": 0.0018430474285002843,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.003852727876504436,
+        "std_macro_f1_drop": 0.005239702071926825,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": -0.007574925880069294,
+        "std_macro_f1_drop": 0.0021512939476252186,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.0036581654116680353,
+        "std_macro_f1_drop": 0.003786915096231519,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.02562877619689703,
+        "std_macro_f1_drop": 0.011076508467201384,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "pump",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.906395063230668,
+        "mean_macro_f1_drop": 0.28944865156919014,
+        "std_macro_f1_drop": 0.016998616086101214,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.20199130741511878,
+        "std_macro_f1_drop": 0.01882563025028742,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": -0.00329695669209773,
+        "std_macro_f1_drop": 0.0012313365834032905,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.0278718881145412,
+        "std_macro_f1_drop": 0.01624774942018312,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": -0.0005876529218952209,
+        "std_macro_f1_drop": 0.001175305843790442,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.020248181788124042,
+        "std_macro_f1_drop": 0.014771870336940671,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.002750289307277232,
+        "std_macro_f1_drop": 0.0012194873142823942,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.06474222708965578,
+        "std_macro_f1_drop": 0.006893114171427788,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.011840966470425828,
+        "std_macro_f1_drop": 0.006797705782207268,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.11561737017567228,
+        "std_macro_f1_drop": 0.00583785381344226,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.01001880735334255,
+        "std_macro_f1_drop": 0.006780064276968112,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.011268767244269794,
+        "std_macro_f1_drop": 0.004650603233480092,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": -0.0018876170240251567,
+        "std_macro_f1_drop": 0.004328938886630822,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": 0.07144677935926422,
+        "std_macro_f1_drop": 0.005556468451809559,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 10,
+        "component": "accumulator",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.7935418512611495,
+        "mean_macro_f1_drop": -0.0023307866449556736,
+        "std_macro_f1_drop": 0.002941648882212919,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0009778212284970778,
+        "std_macro_f1_drop": 0.0004889106142485389,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0014612970599570784,
+        "std_macro_f1_drop": 0.00047804104867146254,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.00024445530712426946,
+        "std_macro_f1_drop": 0.000488910614248539,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": -0.0009998513362717177,
+        "std_macro_f1_drop": 0.0004999256681358588,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": -0.001249814170339647,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": -0.0007498885022037882,
+        "std_macro_f1_drop": 0.0006122813981264065,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": -0.0007498885022037882,
+        "std_macro_f1_drop": 0.0006122813981264065,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.19618350226482809,
+        "std_macro_f1_drop": 0.017998362073010636,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "cooler",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8114458136822353,
+        "mean_macro_f1_drop": 0.0007333659213728083,
+        "std_macro_f1_drop": 0.0005987907673698095,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": 0.008993352195519045,
+        "std_macro_f1_drop": 0.004888320197351372,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": 0.423814159815638,
+        "std_macro_f1_drop": 0.0048521958105406954,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.006883605036736929,
+        "std_macro_f1_drop": 0.003279899482564114,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.004412382762940603,
+        "std_macro_f1_drop": 0.0017044903853732556,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": 0.001172876027035663,
+        "std_macro_f1_drop": 0.0005864380135178316,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.010749964629976239,
+        "std_macro_f1_drop": 0.005382115592354825,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": 0.10798832417959259,
+        "std_macro_f1_drop": 0.02306029794800308,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.009779072432939184,
+        "std_macro_f1_drop": 0.002797355348957621,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.015516064219616576,
+        "std_macro_f1_drop": 0.0024189817840264694,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.0018576715267426768,
+        "std_macro_f1_drop": 0.0026544775269169325,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.01585940250835762,
+        "std_macro_f1_drop": 0.0038054516090056103,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.006300957026203968,
+        "std_macro_f1_drop": 0.0028900106408511618,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "valve",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.7970109984965672,
+        "mean_macro_f1_drop": -0.004547062360023157,
+        "std_macro_f1_drop": 0.003319086661936826,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": 0.00773523237408118,
+        "std_macro_f1_drop": 0.0014604795273379313,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": 0.004119615899851081,
+        "std_macro_f1_drop": 0.000744282781886385,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.0005932083592418592,
+        "std_macro_f1_drop": 0.001186416718483718,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.0005932083592418592,
+        "std_macro_f1_drop": 0.001186416718483718,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.004742267557411917,
+        "std_macro_f1_drop": 0.0023679691220005682,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.004268718617255618,
+        "std_macro_f1_drop": 0.0011908313155637896,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": 0.2625561547889775,
+        "std_macro_f1_drop": 0.016071502560862577,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": 0.541370193341908,
+        "std_macro_f1_drop": 0.009928313174345843,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.00389130742003001,
+        "std_macro_f1_drop": 0.0019456537100150052,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.012380612921422608,
+        "std_macro_f1_drop": 0.0020238272138055654,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.008149740228197833,
+        "std_macro_f1_drop": 0.0014407481801321032,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.007455161078573314,
+        "std_macro_f1_drop": 0.0007637074695870717,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": -0.005335405270761195,
+        "std_macro_f1_drop": 0.0011846817372759499,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "pump",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.9584960017394245,
+        "mean_macro_f1_drop": 0.0023514210283431146,
+        "std_macro_f1_drop": 0.003963609037120231,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": -0.004711940758543887,
+        "std_macro_f1_drop": 0.0037890260633010233,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.0597897473967844,
+        "std_macro_f1_drop": 0.008256373852862698,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.1325920263373895,
+        "std_macro_f1_drop": 0.005541009704340818,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.045714182493049524,
+        "std_macro_f1_drop": 0.005935740742870413,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.027509934125234104,
+        "std_macro_f1_drop": 0.007455918509601072,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.03735779138551545,
+        "std_macro_f1_drop": 0.004427904618100279,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.08931275123977211,
+        "std_macro_f1_drop": 0.013200250568517726,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.060062047882119815,
+        "std_macro_f1_drop": 0.004343879774266038,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.15212508803010602,
+        "std_macro_f1_drop": 0.008957376494496305,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.022767614135516624,
+        "std_macro_f1_drop": 0.004014042254360285,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.09083217859059307,
+        "std_macro_f1_drop": 0.006002120245135105,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.010552958531644573,
+        "std_macro_f1_drop": 0.006857852467358951,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.01524083820150588,
+        "std_macro_f1_drop": 0.0030940203573413495,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 30,
+        "component": "accumulator",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8625622440824621,
+        "mean_macro_f1_drop": 0.08771442706233301,
+        "std_macro_f1_drop": 0.006746036017052821,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0020071955959929167,
+        "std_macro_f1_drop": 0.0006229435994954703,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0020071955959929167,
+        "std_macro_f1_drop": 0.0006229435994954703,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0014190700845562398,
+        "std_macro_f1_drop": 0.0015552658779972878,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0004869141262201282,
+        "std_macro_f1_drop": 0.0005963455788962189,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0017528799364434854,
+        "std_macro_f1_drop": 0.0006229435994954703,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0022615112555423476,
+        "std_macro_f1_drop": 0.0005086313190988623,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0020071955959929167,
+        "std_macro_f1_drop": 0.0006229435994954703,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": -0.0017528799364434854,
+        "std_macro_f1_drop": 0.0006229435994954703,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.17692856694530001,
+        "std_macro_f1_drop": 0.013351861797404758,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "cooler",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8031157938559055,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.25901916571999245,
+        "std_macro_f1_drop": 0.034135308635686826,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.5439329875884397,
+        "std_macro_f1_drop": 0.016674415827086037,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -0.005097987442066909,
+        "std_macro_f1_drop": 0.00255351877112046,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -9.755941528331036e-05,
+        "std_macro_f1_drop": 0.001603917759437116,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -0.0031436524529310896,
+        "std_macro_f1_drop": 0.0035068706432332362,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.00014627060493936915,
+        "std_macro_f1_drop": 0.0022403844053044968,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -0.0036612696714931614,
+        "std_macro_f1_drop": 0.002100124078359415,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.013473308077770408,
+        "std_macro_f1_drop": 0.007307084787055142,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.0003697188854636657,
+        "std_macro_f1_drop": 0.0014407804050626655,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.00030077711789253667,
+        "std_macro_f1_drop": 0.0035167330046646825,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -0.01042031810635966,
+        "std_macro_f1_drop": 0.001718412642769743,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": -0.002280219780219772,
+        "std_macro_f1_drop": 0.001861791654313215,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.00033584485881150706,
+        "std_macro_f1_drop": 0.0014542270688804697,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "valve",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8693050956236956,
+        "mean_macro_f1_drop": 0.0027296629249875084,
+        "std_macro_f1_drop": 0.0021610460821138806,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.014317219528165758,
+        "std_macro_f1_drop": 0.0018745746728699925,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.00939686074528856,
+        "std_macro_f1_drop": 0.0007671970527993733,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.0047392713550523215,
+        "std_macro_f1_drop": 0.0014645678581663472,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.0,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": -0.00038749965085882465,
+        "std_macro_f1_drop": 0.0007749993017176493,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.19072449503231081,
+        "std_macro_f1_drop": 0.024173017051474222,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.619213407195338,
+        "std_macro_f1_drop": 0.027268162471665275,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": -0.0019374982542941233,
+        "std_macro_f1_drop": 0.0,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.004286916288310749,
+        "std_macro_f1_drop": 0.0020020185928841137,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.006910286132742138,
+        "std_macro_f1_drop": 0.0012210346360900593,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.0005891098763916247,
+        "std_macro_f1_drop": 0.0011782197527832495,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": -0.0003592532272710169,
+        "std_macro_f1_drop": 0.0011749845577129802,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "pump",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.97250962791697,
+        "mean_macro_f1_drop": 0.008621624230616387,
+        "std_macro_f1_drop": 0.0017187547373777986,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS1",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.005436204623030338,
+        "std_macro_f1_drop": 0.008099961667447166,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS2",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.02299807560746827,
+        "std_macro_f1_drop": 0.0034352269546850563,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS3",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.06821032598608245,
+        "std_macro_f1_drop": 0.00599399270557913,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS4",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.02771789249346144,
+        "std_macro_f1_drop": 0.008503152280168793,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS5",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.029421020655140007,
+        "std_macro_f1_drop": 0.010469660555217218,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "PS6",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.006467568376612065,
+        "std_macro_f1_drop": 0.00504854346440016,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "EPS1",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.1272097414557055,
+        "std_macro_f1_drop": 0.01605752655321957,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "FS1",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.016513413615850348,
+        "std_macro_f1_drop": 0.010143060256903157,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "FS2",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.1815254052683119,
+        "std_macro_f1_drop": 0.008339273742256655,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "TS1",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": -2.6994659549117726e-05,
+        "std_macro_f1_drop": 0.002426321975167184,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "TS2",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.0392956269020722,
+        "std_macro_f1_drop": 0.005211450940420476,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "TS3",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.0028011043642568235,
+        "std_macro_f1_drop": 0.0061279050015923,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "TS4",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.003172828548723161,
+        "std_macro_f1_drop": 0.007772058376401077,
+        "repeats": 5
+      },
+      {
+        "budget_seconds": 60,
+        "component": "accumulator",
+        "channel": "VS1",
+        "baseline_macro_f1": 0.8354371158253135,
+        "mean_macro_f1_drop": 0.12125866248952093,
+        "std_macro_f1_drop": 0.008859209139134766,
+        "repeats": 5
+      }
+    ]
+  },
+  "channel_importance_10_vs_60": [
+    {
+      "channel": "FS1",
+      "10": 0.002220928043893916,
+      "30": 0.17735514135090508,
+      "60": 0.16230003222223968,
+      "delta_60_minus_10": 0.16007910417834575
+    },
+    {
+      "channel": "FS2",
+      "10": 0.029786672937945024,
+      "30": 0.03436371421021628,
+      "60": 0.04455118649075949,
+      "delta_60_minus_10": 0.014764513552814464
+    },
+    {
+      "channel": "PS3",
+      "10": 0.007583843083161824,
+      "30": 0.03127880323535268,
+      "60": 0.016461103575768736,
+      "delta_60_minus_10": 0.008877260492606912
+    },
+    {
+      "channel": "TS2",
+      "10": 0.0009234603410501251,
+      "30": 0.020018719583362193,
+      "60": 0.008444599833115442,
+      "delta_60_minus_10": 0.007521139492065317
+    },
+    {
+      "channel": "PS4",
+      "10": -0.0004402515379694105,
+      "30": 0.011280243533451917,
+      "60": 0.006905083269544532,
+      "delta_60_minus_10": 0.007345334807513942
+    },
+    {
+      "channel": "PS6",
+      "10": 0.0006482193577456719,
+      "30": 0.008930811463813143,
+      "60": 0.0016783133642281846,
+      "delta_60_minus_10": 0.0010300940064825127
+    },
+    {
+      "channel": "PS5",
+      "10": 0.006083300713882173,
+      "30": 0.004833276258344666,
+      "60": 0.00621457452941317,
+      "delta_60_minus_10": 0.00013127381553099723
+    },
+    {
+      "channel": "TS3",
+      "10": 0.00044263709691071964,
+      "30": -0.0033778733893725377,
+      "60": -0.00016072136900370233,
+      "delta_60_minus_10": -0.000603358465914422
+    },
+    {
+      "channel": "TS1",
+      "10": 0.0034678838074617465,
+      "30": -0.0015947192939655512,
+      "60": 0.0005747968727779552,
+      "delta_60_minus_10": -0.0028930869346837913
+    },
+    {
+      "channel": "EPS1",
+      "10": 0.09930321161951979,
+      "30": 0.0853408491764744,
+      "60": 0.07856824170413079,
+      "delta_60_minus_10": -0.020734969915388993
+    },
+    {
+      "channel": "TS4",
+      "10": 0.07170996250984973,
+      "30": 0.0499469945423422,
+      "60": 0.045019496781390916,
+      "delta_60_minus_10": -0.026690465728458818
+    },
+    {
+      "channel": "VS1",
+      "10": 0.07177946623105862,
+      "30": 0.021563037913006445,
+      "60": 0.033152487411281205,
+      "delta_60_minus_10": -0.03862697881977741
+    },
+    {
+      "channel": "PS2",
+      "10": 0.1829375056214671,
+      "30": 0.12193088077806838,
+      "60": 0.14408198098529912,
+      "delta_60_minus_10": -0.03885552463616798
+    },
+    {
+      "channel": "PS1",
+      "10": 0.10871044469811611,
+      "30": 0.0030041609527640843,
+      "60": 0.0691913485687989,
+      "delta_60_minus_10": -0.03951909612931721
+    }
+  ],
+  "stability": [
+    {
+      "stable_flag": 0,
+      "n_cycles": 290,
+      "average_macro_f1_60": 0.9238224761606895,
+      "strict_joint_accuracy_60": 0.7379310344827587,
+      "cooler_macro_f1_60": 1.0,
+      "valve_macro_f1_60": 0.868936527143672,
+      "pump_macro_f1_60": 0.9652947083746777,
+      "accumulator_macro_f1_60": 0.8610586691244083
+    },
+    {
+      "stable_flag": 1,
+      "n_cycles": 228,
+      "average_macro_f1_60": 0.4472734604889182,
+      "strict_joint_accuracy_60": 0.4342105263157895,
+      "cooler_macro_f1_60": 0.3814037814037814,
+      "valve_macro_f1_60": 0.24149659863945577,
+      "pump_macro_f1_60": 0.8518518518518517,
+      "accumulator_macro_f1_60": 0.3143416100605838
+    }
+  ],
+  "error_case_count": 205,
+  "top_error_cases": [
+    {
+      "cycle_id": 7,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.7966666666666666,
+      "pred_valve": 90,
+      "score_valve": 0.6266666666666667,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 100,
+      "score_accumulator": 0.72,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->100"
+    },
+    {
+      "cycle_id": 8,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.84,
+      "pred_valve": 90,
+      "score_valve": 0.5633333333333334,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 100,
+      "score_accumulator": 0.69,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->100"
+    },
+    {
+      "cycle_id": 9,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.8333333333333334,
+      "pred_valve": 90,
+      "score_valve": 0.6566666666666666,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.4933333333333333,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 10,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.8666666666666667,
+      "pred_valve": 90,
+      "score_valve": 0.6033333333333334,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.5866666666666667,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 11,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.8733333333333333,
+      "pred_valve": 90,
+      "score_valve": 0.6433333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.5633333333333334,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 12,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.9733333333333334,
+      "pred_valve": 90,
+      "score_valve": 0.5433333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.4966666666666666,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 13,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 1.0,
+      "pred_valve": 90,
+      "score_valve": 0.65,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.48,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 14,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.9966666666666668,
+      "pred_valve": 90,
+      "score_valve": 0.5433333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.4166666666666667,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 3,
+      "error_detail": "cooler:3->20;valve:100->90;accumulator:130->90"
+    },
+    {
+      "cycle_id": 1,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 100,
+      "score_cooler": 0.9533333333333334,
+      "pred_valve": 90,
+      "score_valve": 0.6233333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.5966666666666667,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->100;valve:100->90"
+    },
+    {
+      "cycle_id": 3,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 100,
+      "score_cooler": 0.87,
+      "pred_valve": 90,
+      "score_valve": 0.5133333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.5633333333333334,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->100;valve:100->90"
+    },
+    {
+      "cycle_id": 4,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 100,
+      "score_cooler": 0.5266666666666666,
+      "pred_valve": 90,
+      "score_valve": 0.5133333333333333,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.57,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->100;valve:100->90"
+    },
+    {
+      "cycle_id": 5,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 100,
+      "score_cooler": 0.52,
+      "pred_valve": 90,
+      "score_valve": 0.5366666666666666,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.5566666666666666,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->100;valve:100->90"
+    },
+    {
+      "cycle_id": 6,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 0.6133333333333333,
+      "pred_valve": 90,
+      "score_valve": 0.6266666666666667,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.56,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->20;valve:100->90"
+    },
+    {
+      "cycle_id": 15,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 1.0,
+      "pred_valve": 90,
+      "score_valve": 0.4566666666666666,
+      "pred_pump": 0,
+      "score_pump": 1.0,
+      "pred_accumulator": 130,
+      "score_accumulator": 0.48,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->20;valve:100->90"
+    },
+    {
+      "cycle_id": 32,
+      "stable": 1,
+      "group_id": "3-100-0-130",
+      "pred_cooler": 20,
+      "score_cooler": 1.0,
+      "pred_valve": 100,
+      "score_valve": 0.96,
+      "pred_pump": 0,
+      "score_pump": 0.99,
+      "pred_accumulator": 90,
+      "score_accumulator": 0.5033333333333333,
+      "true_cooler": 3,
+      "true_valve": 100,
+      "true_pump": 0,
+      "true_accumulator": 130,
+      "errors": 2,
+      "error_detail": "cooler:3->20;accumulator:130->90"
+    }
+  ],
+  "validation_conditions_60s": {
+    "original": {
+      "display": "原始输入",
+      "average_macro_f1": 0.8700919083054712,
+      "component_macro_f1": {
+        "cooler": 0.8031157938559055,
+        "valve": 0.8693050956236956,
+        "pump": 0.97250962791697,
+        "accumulator": 0.8354371158253135
+      },
+      "alarm_f1": 0.9545032497678738,
+      "alarm_grade_accuracy": 0.8364839319470699
+    },
+    "noise005": {
+      "display": "0.05σ 高斯噪声",
+      "average_macro_f1": 0.8087917433399519,
+      "component_macro_f1": {
+        "cooler": 0.6979899415483813,
+        "valve": 0.8562751823878761,
+        "pump": 0.9082760516190466,
+        "accumulator": 0.7726257978045037
+      },
+      "alarm_f1": 0.9309366130558183,
+      "alarm_grade_accuracy": 0.7278978388998035
+    },
+    "noise010": {
+      "display": "0.10σ 高斯噪声",
+      "average_macro_f1": 0.744997794887194,
+      "component_macro_f1": {
+        "cooler": 0.6183788324551124,
+        "valve": 0.7499676877159668,
+        "pump": 0.8835523108759418,
+        "accumulator": 0.728092348501755
+      },
+      "alarm_f1": 0.9286376274328081,
+      "alarm_grade_accuracy": 0.6497175141242938
+    },
+    "mask_fs1": {
+      "display": "屏蔽 FS1",
+      "average_macro_f1": 0.6488228202195289,
+      "component_macro_f1": {
+        "cooler": 0.8031157938559055,
+        "valve": 0.8550049730275735,
+        "pump": 0.12025316455696201,
+        "accumulator": 0.8169173494376746
+      },
+      "alarm_f1": 0.8900232018561485,
+      "alarm_grade_accuracy": 0.7091595845136922
+    },
+    "mask_fs1_fs2": {
+      "display": "屏蔽 FS1+FS2",
+      "average_macro_f1": 0.6083549783601507,
+      "component_macro_f1": {
+        "cooler": 0.8056316207709973,
+        "valve": 0.8570123472805466,
+        "pump": 0.12025316455696201,
+        "accumulator": 0.6505227808320972
+      },
+      "alarm_f1": 0.8837424733672997,
+      "alarm_grade_accuracy": 0.6660395108184384
+    }
+  },
+  "conclusions": {
+    "analysis_scope": "validation split only; test labels not used for this analysis",
+    "most_confused_component_by_accuracy": {
+      "component": "cooler",
+      "error_rate": 0.22393822393822393
+    },
+    "most_difficult_component_by_macro_f1": {
+      "component": "cooler",
+      "macro_f1": 0.8031157938559055
+    },
+    "lowest_recall_levels": [
+      {
+        "component": "cooler",
+        "label": 3,
+        "recall": 0.6516516516516516,
+        "support": 333
+      },
+      {
+        "component": "valve",
+        "label": 90,
+        "recall": 0.6714285714285714,
+        "support": 70
+      },
+      {
+        "component": "accumulator",
+        "label": 100,
+        "recall": 0.7638888888888888,
+        "support": 72
+      },
+      {
+        "component": "accumulator",
+        "label": 90,
+        "recall": 0.8148148148148148,
+        "support": 81
+      },
+      {
+        "component": "accumulator",
+        "label": 130,
+        "recall": 0.9115646258503401,
+        "support": 294
+      },
+      {
+        "component": "valve",
+        "label": 100,
+        "recall": 0.9285714285714286,
+        "support": 308
+      }
+    ],
+    "top_confusion_pairs": [
+      {
+        "component": "cooler",
+        "true_label": 3,
+        "predicted_label": 20,
+        "count": 111,
+        "true_support": 333,
+        "rate_within_true_class": 0.3333333333333333
+      },
+      {
+        "component": "valve",
+        "true_label": 100,
+        "predicted_label": 90,
+        "count": 22,
+        "true_support": 308,
+        "rate_within_true_class": 0.07142857142857142
+      },
+      {
+        "component": "valve",
+        "true_label": 90,
+        "predicted_label": 100,
+        "count": 17,
+        "true_support": 70,
+        "rate_within_true_class": 0.24285714285714285
+      },
+      {
+        "component": "accumulator",
+        "true_label": 130,
+        "predicted_label": 115,
+        "count": 17,
+        "true_support": 294,
+        "rate_within_true_class": 0.05782312925170068
+      },
+      {
+        "component": "accumulator",
+        "true_label": 90,
+        "predicted_label": 100,
+        "count": 15,
+        "true_support": 81,
+        "rate_within_true_class": 0.18518518518518517
+      },
+      {
+        "component": "accumulator",
+        "true_label": 100,
+        "predicted_label": 115,
+        "count": 12,
+        "true_support": 72,
+        "rate_within_true_class": 0.16666666666666666
+      },
+      {
+        "component": "accumulator",
+        "true_label": 130,
+        "predicted_label": 90,
+        "count": 7,
+        "true_support": 294,
+        "rate_within_true_class": 0.023809523809523808
+      },
+      {
+        "component": "valve",
+        "true_label": 90,
+        "predicted_label": 80,
+        "count": 5,
+        "true_support": 70,
+        "rate_within_true_class": 0.07142857142857142
+      },
+      {
+        "component": "accumulator",
+        "true_label": 100,
+        "predicted_label": 90,
+        "count": 5,
+        "true_support": 72,
+        "rate_within_true_class": 0.06944444444444445
+      },
+      {
+        "component": "pump",
+        "true_label": 0,
+        "predicted_label": 1,
+        "count": 5,
+        "true_support": 292,
+        "rate_within_true_class": 0.017123287671232876
+      },
+      {
+        "component": "cooler",
+        "true_label": 3,
+        "predicted_label": 100,
+        "count": 5,
+        "true_support": 333,
+        "rate_within_true_class": 0.015015015015015015
+      },
+      {
+        "component": "pump",
+        "true_label": 2,
+        "predicted_label": 1,
+        "count": 4,
+        "true_support": 112,
+        "rate_within_true_class": 0.03571428571428571
+      }
+    ],
+    "largest_importance_increase_10_to_60": {
+      "FS1": 0.16007910417834575,
+      "FS2": 0.014764513552814464,
+      "PS3": 0.008877260492606912
+    },
+    "largest_importance_decrease_10_to_60": {
+      "VS1": -0.03862697881977741,
+      "PS2": -0.03885552463616798,
+      "PS1": -0.03951909612931721
+    },
+    "budget_delta_60_minus_10": {
+      "average_macro_f1": -0.005580876114123501,
+      "strict_joint_accuracy": -0.02316602316602312,
+      "by_component_macro_f1": {
+        "cooler": -0.00816357852076699,
+        "valve": -0.12216975518619355,
+        "pump": 0.06611456468630206,
+        "accumulator": 0.041895264564164036
+      }
+    },
+    "channel_importance_60s_top_by_component": {
+      "cooler": [
+        {
+          "channel": "TS4",
+          "mean_macro_f1_drop": 0.17692856694530001
+        },
+        {
+          "channel": "PS6",
+          "mean_macro_f1_drop": 0.0004869141262201282
+        },
+        {
+          "channel": "PS2",
+          "mean_macro_f1_drop": 0.0
+        }
+      ],
+      "valve": [
+        {
+          "channel": "PS2",
+          "mean_macro_f1_drop": 0.5439329875884397
+        },
+        {
+          "channel": "PS1",
+          "mean_macro_f1_drop": 0.25901916571999245
+        },
+        {
+          "channel": "FS1",
+          "mean_macro_f1_drop": 0.013473308077770408
+        }
+      ],
+      "pump": [
+        {
+          "channel": "FS1",
+          "mean_macro_f1_drop": 0.619213407195338
+        },
+        {
+          "channel": "EPS1",
+          "mean_macro_f1_drop": 0.19072449503231081
+        },
+        {
+          "channel": "PS1",
+          "mean_macro_f1_drop": 0.014317219528165758
+        }
+      ],
+      "accumulator": [
+        {
+          "channel": "FS2",
+          "mean_macro_f1_drop": 0.1815254052683119
+        },
+        {
+          "channel": "EPS1",
+          "mean_macro_f1_drop": 0.1272097414557055
+        },
+        {
+          "channel": "VS1",
+          "mean_macro_f1_drop": 0.12125866248952093
+        }
+      ]
+    },
+    "interpretation_caveat": "Feature and permutation importance describe model reliance under the training distribution; they are not proof of a physical causal mechanism."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "seed": 2026,
+  "n_cycles": 2205,
+  "n_groups": 144,
+  "healthy_combo": "100-100-0-130",
+  "healthy_cycles": 21,
+  "healthy_cycles_expected": 21,
+  "splits": {
+    "train": {
+      "n_groups": 86,
+      "n_cycles": 1128,
+      "n_cycles_expected": 1128,
+      "stable_counts": {
+        "0": 860,
+        "1": 268
+      },
+      "class_counts": {
+        "cooler": {
+          "3": 266,
+          "20": 536,
+          "100": 326
+        },
+        "valve": {
+          "73": 200,
+          "80": 240,
+          "90": 240,
+          "100": 448
+        },
+        "pump": {
+          "0": 535,
+          "1": 265,
+          "2": 328
+        },
+        "accumulator": {
+          "90": 414,
+          "100": 256,
+          "115": 245,
+          "130": 213
+        }
+      },
+      "levels_complete": {
+        "cooler": true,
+        "valve": true,
+        "pump": true,
+        "accumulator": true
+      },
+      "healthy_combo_cycles": 0
+    },
+    "val": {
+      "n_groups": 29,
+      "n_cycles": 518,
+      "n_cycles_expected": 518,
+      "stable_counts": {
+        "0": 290,
+        "1": 228
+      },
+      "class_counts": {
+        "cooler": {
+          "3": 333,
+          "20": 103,
+          "100": 82
+        },
+        "valve": {
+          "73": 90,
+          "80": 50,
+          "90": 70,
+          "100": 308
+        },
+        "pump": {
+          "0": 292,
+          "1": 114,
+          "2": 112
+        },
+        "accumulator": {
+          "90": 81,
+          "100": 72,
+          "115": 71,
+          "130": 294
+        }
+      },
+      "levels_complete": {
+        "cooler": true,
+        "valve": true,
+        "pump": true,
+        "accumulator": true
+      },
+      "healthy_combo_cycles": 0
+    },
+    "test": {
+      "n_groups": 29,
+      "n_cycles": 559,
+      "n_cycles_expected": 559,
+      "stable_counts": {
+        "0": 299,
+        "1": 260
+      },
+      "class_counts": {
+        "cooler": {
+          "3": 133,
+          "20": 93,
+          "100": 333
+        },
+        "valve": {
+          "73": 70,
+          "80": 70,
+          "90": 50,
+          "100": 369
+        },
+        "pump": {
+          "0": 394,
+          "1": 113,
+          "2": 52
+        },
+        "accumulator": {
+          "90": 313,
+          "100": 71,
+          "115": 83,
+          "130": 92
+        }
+      },
+      "levels_complete": {
+        "cooler": true,
+        "valve": true,
+        "pump": true,
+        "accumulator": true
+      },
+      "healthy_combo_cycles": 21
+    }
+  },
+  "checks": {
+    "group_count_144": true,
+    "split_group_counts_86_29_29": true,
+    "split_cycle_counts_1128_518_559": true,
+    "healthy_combo_only_in_test": true,
+    "each_split_covers_all_levels": true
+  }
+}

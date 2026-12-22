@@ -1,0 +1,175 @@
+{
+  "created_at": "2026-12-15T18:34:04+08:00",
+  "dataset": {
+    "name": "Condition monitoring of hydraulic systems",
+    "repository": "UCI Machine Learning Repository",
+    "doi": "10.24432/C5CW21",
+    "url": "https://doi.org/10.24432/C5CW21",
+    "archive_url": "https://archive.ics.uci.edu/static/public/447/condition+monitoring+of+hydraulic+systems.zip",
+    "license": "CC BY 4.0",
+    "creator": "Nikolai Helwig, ZeMA gGmbH",
+    "year": "2018"
+  },
+  "raw_file_sha256": {
+    "profile.txt": "867987ca884b2f0fd607ad3918329eba887d095af2befa21122cea518eaa584a",
+    "PS1.txt": "168e2e663bb511043a15a9c978b93a6e0280b27b113133d0a26f738170af39c0",
+    "PS2.txt": "2c283dac9a874828ac98badd172a136d52b1de580afb05311c47dc02e5e420c5",
+    "PS3.txt": "e671e83d99f37bcfe001fed22cb429002a9da8cad026f8abe4c1b7b284c8637f",
+    "PS4.txt": "fb58417e4a2c4f11d5614b31813b6942eb97f50690688d045090e3e4db2b252f",
+    "PS5.txt": "42b08cddc1fda06ae0b1c665e208680deb7ad1fff9b9cd9b9879a5820fdf4eca",
+    "PS6.txt": "9588d363210ab250cf179d930b6b8831643b55bfd8460e54374df18f37456573",
+    "EPS1.txt": "2a8d13ca793bb36c0ec4afd27b0103b97b3c1b5a176677be5e7a2ae98c277ab9",
+    "FS1.txt": "7ff09b17047f776befc136b7902bc7bd4419f96dc107a7ae94d8c412effe0375",
+    "FS2.txt": "5ee983f88e15ee054846b183224ebcab568b07e3bbe70a4f7f838e603cf1177f",
+    "TS1.txt": "49cae5e9013d8e230698d95f53a98bb77fedfe3c86985b812cf701dcc9ef06d8",
+    "TS2.txt": "34115a5b86886d83c0592c1ed259605634a8c83d3a051e97bf3e5790f1db58fa",
+    "TS3.txt": "cc271852b4caad39a3b8f5c36d948b57f6cab761dad8b4c7bdd7cb7e99c0b980",
+    "TS4.txt": "548b903f7cd4ea7f2497c0063bdda4bdf8793d55ff43a7d694b8cb835eaf2f55",
+    "VS1.txt": "a6227d9bcb807ee9835c32e73834d3eb9262f0f5cad1b176ca10c473ced25e99",
+    "documentation.txt": "9fe5ce23d5b850df9bf38335588aa98601475b42b7551d10e84b1d075f7b62b4",
+    "description.txt": "a115e362976a4532bc7d28c471caa257514584bb3f4f6f06f760ca1236761a63"
+  },
+  "archive": {
+    "path": "D:\\11work\\智能识别\\甲_数据与基线\\data\\_download\\cms_full.zip",
+    "sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+    "size_bytes": 76601704
+  },
+  "manifest_sha256": "872930a4f9946dc2d68597667597d77869957ca4385494f692703d1197c71d03",
+  "split_summary": {
+    "seed": 2026,
+    "n_cycles": 2205,
+    "n_groups": 144,
+    "healthy_combo": "100-100-0-130",
+    "healthy_cycles": 21,
+    "healthy_cycles_expected": 21,
+    "splits": {
+      "train": {
+        "n_groups": 86,
+        "n_cycles": 1128,
+        "n_cycles_expected": 1128,
+        "stable_counts": {
+          "0": 860,
+          "1": 268
+        },
+        "class_counts": {
+          "cooler": {
+            "3": 266,
+            "20": 536,
+            "100": 326
+          },
+          "valve": {
+            "73": 200,
+            "80": 240,
+            "90": 240,
+            "100": 448
+          },
+          "pump": {
+            "0": 535,
+            "1": 265,
+            "2": 328
+          },
+          "accumulator": {
+            "90": 414,
+            "100": 256,
+            "115": 245,
+            "130": 213
+          }
+        },
+        "levels_complete": {
+          "cooler": true,
+          "valve": true,
+          "pump": true,
+          "accumulator": true
+        },
+        "healthy_combo_cycles": 0
+      },
+      "val": {
+        "n_groups": 29,
+        "n_cycles": 518,
+        "n_cycles_expected": 518,
+        "stable_counts": {
+          "0": 290,
+          "1": 228
+        },
+        "class_counts": {
+          "cooler": {
+            "3": 333,
+            "20": 103,
+            "100": 82
+          },
+          "valve": {
+            "73": 90,
+            "80": 50,
+            "90": 70,
+            "100": 308
+          },
+          "pump": {
+            "0": 292,
+            "1": 114,
+            "2": 112
+          },
+          "accumulator": {
+            "90": 81,
+            "100": 72,
+            "115": 71,
+            "130": 294
+          }
+        },
+        "levels_complete": {
+          "cooler": true,
+          "valve": true,
+          "pump": true,
+          "accumulator": true
+        },
+        "healthy_combo_cycles": 0
+      },
+      "test": {
+        "n_groups": 29,
+        "n_cycles": 559,
+        "n_cycles_expected": 559,
+        "stable_counts": {
+          "0": 299,
+          "1": 260
+        },
+        "class_counts": {
+          "cooler": {
+            "3": 133,
+            "20": 93,
+            "100": 333
+          },
+          "valve": {
+            "73": 70,
+            "80": 70,
+            "90": 50,
+            "100": 369
+          },
+          "pump": {
+            "0": 394,
+            "1": 113,
+            "2": 52
+          },
+          "accumulator": {
+            "90": 313,
+            "100": 71,
+            "115": 83,
+            "130": 92
+          }
+        },
+        "levels_complete": {
+          "cooler": true,
+          "valve": true,
+          "pump": true,
+          "accumulator": true
+        },
+        "healthy_combo_cycles": 21
+      }
+    },
+    "checks": {
+      "group_count_144": true,
+      "split_group_counts_86_29_29": true,
+      "split_cycle_counts_1128_518_559": true,
+      "healthy_combo_only_in_test": true,
+      "each_split_covers_all_levels": true
+    }
+  }
+}

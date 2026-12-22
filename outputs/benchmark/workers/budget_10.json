@@ -1,0 +1,43 @@
+{
+  "budget_seconds": 10,
+  "n_cycles": 518,
+  "warmup_cycles": 10,
+  "bundle_load_seconds": 0.2373051000176929,
+  "latency_ms": {
+    "feature_plus_preprocess_plus_inference": {
+      "n": 518,
+      "mean_ms": 29.159833011545533,
+      "p50_ms": 28.741549991536885,
+      "p95_ms": 31.267190001381095,
+      "min_ms": 26.954200002364814,
+      "max_ms": 67.14699999429286
+    },
+    "feature_extraction": {
+      "n": 518,
+      "mean_ms": 1.2194303089786953,
+      "p50_ms": 1.14229999599047,
+      "p95_ms": 1.5651349967811254,
+      "min_ms": 1.0700999991968274,
+      "max_ms": 3.8335999997798353
+    },
+    "preprocessing": {
+      "n": 518,
+      "mean_ms": 0.036260424384983926,
+      "p50_ms": 0.03480000304989517,
+      "p95_ms": 0.04129999433644116,
+      "min_ms": 0.031899980967864394,
+      "max_ms": 0.18190001719631255
+    },
+    "inference_four_models": {
+      "n": 518,
+      "mean_ms": 27.904142278181855,
+      "p50_ms": 27.49239999684505,
+      "p95_ms": 30.06016998697305,
+      "min_ms": 25.830999977188185,
+      "max_ms": 63.22750000981614
+    }
+  },
+  "process_peak_working_set_bytes": 348233728,
+  "process_peak_working_set_mb": 332.1015625,
+  "scope": "in-memory raw validation cycles; no disk I/O, no DataFrame/UI formatting; one cycle per measurement; four random forests per budget"
+}
