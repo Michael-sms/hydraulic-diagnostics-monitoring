@@ -24,6 +24,7 @@ from .constants import (
     SEED,
 )
 from .features import B0FeatureExtractor, B0Preprocessor, prefix_length
+from .fusion import PrefixFusion
 from .utils import Timer, environment_info, now_iso, stable_hash_json, write_json
 
 
@@ -39,8 +40,10 @@ def load_yaml(path: Path) -> dict:
         return yaml.safe_load(handle)
 
 
-def budget_model_dir(budget: int, models_dir: Path = MODELS_DIR) -> Path:
-    return Path(models_dir) / "b0" / f"budget_{int(budget)}"
+def budget_model_dir(
+    budget: int, models_dir: Path = MODELS_DIR, scheme: str = "B0"
+) -> Path:
+    return Path(models_dir) / scheme.lower() / f"budget_{int(budget)}"
 
 
 def _memory_snapshot() -> dict:
@@ -62,8 +65,10 @@ def train_b0_budget(
     config: dict,
     models_dir: Path = MODELS_DIR,
     features_dir: Path = FEATURES_DIR,
+    *,
+    scheme: str = "B0",
 ) -> dict:
-    """Train and persist one B0 budget using the training split only."""
+    """Train and persist four forests for one budget using training labels only."""
     budget = int(budget)
     if budget not in (10, 30, 60):
         raise ValueError("B0 budget must be 10, 30 or 60 seconds")
@@ -75,10 +80,11 @@ def train_b0_budget(
     val_indices = val["cycle_id"].to_numpy() - 1
     combined_indices = np.concatenate([train_indices, val_indices])
 
-    extractor = B0FeatureExtractor(budget_seconds=budget)
-    out_dir = budget_model_dir(budget, models_dir)
+    segments = config.get("features", {}).get("segments", 0)
+    extractor = B0FeatureExtractor(budget_seconds=budget, segments=segments)
+    out_dir = budget_model_dir(budget, models_dir, scheme)
     out_dir.mkdir(parents=True, exist_ok=True)
-    features_dir = Path(features_dir) / "b0"
+    features_dir = Path(features_dir) / scheme.lower()
     features_dir.mkdir(parents=True, exist_ok=True)
 
     timings: dict[str, float] = {}
@@ -108,6 +114,7 @@ def train_b0_budget(
         include_missing_indicators=config.get("features", {}).get(
             "include_missing_indicators", True
         ),
+        segments=segments,
     )
     with Timer() as timer:
         X_train_model = preprocessor.fit_transform(X_train)
@@ -147,7 +154,8 @@ def train_b0_budget(
         per_component_times[component] = time.perf_counter() - component_timer
         models[component] = model
         joblib.dump(model, out_dir / f"{component}.joblib", compress=3)
-        order = np.argsort(model.feature_importances_)[::-1]
+        feature_importances = model.feature_importances_
+        order = np.argsort(feature_importances)[::-1]
         for rank, index in enumerate(order, start=1):
             importances.append(
                 {
@@ -155,7 +163,7 @@ def train_b0_budget(
                     "component": component,
                     "rank": rank,
                     "feature": preprocessor.feature_order_model[index],
-                    "importance": float(model.feature_importances_[index]),
+                    "importance": float(feature_importances[index]),
                 }
             )
     timings["model_fit_seconds"] = float(sum(per_component_times.values()))
@@ -174,7 +182,7 @@ def train_b0_budget(
     }
     memory = _memory_snapshot()
     meta = {
-        "scheme": "B0",
+        "scheme": scheme,
         "budget_seconds": budget,
         "trained_at": now_iso(),
         "config": config,
@@ -183,6 +191,7 @@ def train_b0_budget(
         "label_mapping": {component: list(LEVELS[component]) for component in COMPONENTS},
         "feature_extractor": {
             "stats": list(FEATURE_STATS),
+            "segments": segments,
             "channels": list(CHANNELS),
             "prefix_samples": {
                 channel: prefix_length(channel, budget) for channel in CHANNELS
@@ -220,8 +229,7 @@ def train_b0_budget(
         "notes": [
             "Random forests are trained independently for the four components.",
             "Features, imputation medians and standardization statistics were fitted on the training split only.",
-            "The validation split was used only for diagnostics and for selecting max_features; the test split was not used here.",
-            "The feature family, four-forest structure, seed and remaining settings were fixed before validation; max_features was selected on validation only (see outputs/analysis/b0_validation_model_selection.json).",
+            "The forest hyperparameters reuse the B0 protocol.",
             "The held-out test split was not used for training or model selection.",
         ],
     }
@@ -230,12 +238,16 @@ def train_b0_budget(
 
 
 class B0Bundle:
-    """Loaded B0 artifacts for one observation budget."""
+    """Loaded forest and feature artifacts for one observation budget."""
 
-    def __init__(self, budget: int, models_dir: Path = MODELS_DIR) -> None:
+    def __init__(
+        self, budget: int, models_dir: Path = MODELS_DIR, *, scheme: str = "B0"
+    ) -> None:
         self.budget = int(budget)
-        self.model_dir = budget_model_dir(budget, models_dir)
+        self.model_dir = budget_model_dir(budget, models_dir, scheme)
         self.meta = _read_json(self.model_dir / "model_meta.json")
+        if self.meta["scheme"] != scheme or self.meta["budget_seconds"] != self.budget:
+            raise ValueError(f"Model metadata does not match {scheme}, {self.budget}s")
         self.preprocessor = B0Preprocessor.load(
             self.model_dir / self.meta["preprocessor_file"]
         )
@@ -249,7 +261,9 @@ class B0Bundle:
         # forest (and therefore all predictions) is unchanged.
         for model in self.models.values():
             model.n_jobs = 1
-        self.extractor = B0FeatureExtractor(budget_seconds=budget)
+        self.extractor = B0FeatureExtractor(
+            budget_seconds=budget, segments=self.preprocessor.segments
+        )
         for component, model in self.models.items():
             if int(model.n_features_in_) != self.preprocessor.n_model_features:
                 raise ValueError(
@@ -283,14 +297,21 @@ class B0Bundle:
         cycle_ids: Iterable[int],
         condition: str = "original",
         split: str = "test",
-        scheme: str = "B0",
+        scheme: str | None = None,
         missing_mask: np.ndarray | None = None,
+        fusion: PrefixFusion | None = None,
     ) -> pd.DataFrame:
         predictions = self.predict_raw(X_raw)
         cycle_ids = np.asarray(list(cycle_ids), dtype=int)
         if cycle_ids.size != X_raw.shape[0]:
             raise ValueError("cycle_ids length must match X_raw rows")
         info = CONDITION_INFO[condition]
+        if fusion is not None:
+            missing_fs1 = (
+                "FS1" in info["masked_channels"] if missing_mask is None
+                else np.asarray(missing_mask, dtype=bool)[..., CHANNELS.index("FS1")]
+            )
+            fusion.update(self.budget, cycle_ids, condition, missing_fs1, predictions)
         if missing_mask is None:
             missing_channels_string = ";".join(info["masked_channels"])
         else:
@@ -311,7 +332,7 @@ class B0Bundle:
             quality = f"masked:{missing_channels_string}"
         frame = pd.DataFrame(
             {
-                "scheme": scheme,
+                "scheme": scheme or self.meta["scheme"],
                 "split": split,
                 "condition": condition,
                 "budget": self.budget,

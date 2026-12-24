@@ -1,0 +1,9 @@
+# Freeze records hash these files byte for byte across Git checkouts.
+/data/processed/manifest.csv -text
+/outputs/perturbations/perturbation_meta.json -text
+/src/hydraulic_diag/fusion.py -text
+/outputs/models/b[12]/** -text
+/outputs/metrics/metrics_b[12]_*.json -text
+/outputs/predictions/predictions_b[12]_*.csv -text
+/outputs/alarms/alarms_b[12]_test.json -text
+/outputs/freeze/b[12]_*.json -text

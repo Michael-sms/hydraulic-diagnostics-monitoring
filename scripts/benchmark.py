@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Same-machine performance measurement for the B0 baseline.
+"""Same-machine performance measurement for one diagnostic scheme.
 
 The latency of one cycle is measured from in-memory raw validation data:
 feature extraction -> train-fitted preprocessing -> four random-forest
@@ -64,7 +64,7 @@ def run_worker(args) -> int:
         for channel in CHANNELS
     }
     t_load_start = time.perf_counter()
-    bundle = B0Bundle(budget=args.budget, models_dir=args.models_dir)
+    bundle = B0Bundle(budget=args.budget, models_dir=args.models_dir, scheme=args.scheme)
     bundle_load_seconds = time.perf_counter() - t_load_start
 
     # Warm-up: model/JIT-like page caches and NumPy paths.
@@ -121,6 +121,8 @@ def run_worker(args) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheme", choices=["B0", "B1", "B2"], default="B0")
+    parser.add_argument("--output-dir", type=Path, default=BENCHMARK_DIR)
     parser.add_argument("--worker", action="store_true")
     parser.add_argument("--budget", type=int, default=60)
     parser.add_argument("--output", type=Path, default=None)
@@ -136,7 +138,10 @@ def main() -> int:
         return run_worker(args)
 
     started = now_iso()
-    worker_dir = BENCHMARK_DIR / "workers"
+    key = args.scheme.lower()
+    worker_dir = args.output_dir / "workers"
+    if args.scheme != "B0":
+        worker_dir /= key
     worker_dir.mkdir(parents=True, exist_ok=True)
     worker_results = {}
     for budget in BUDGETS:
@@ -145,6 +150,8 @@ def main() -> int:
             sys.executable,
             str(Path(__file__).resolve()),
             "--worker",
+            "--scheme",
+            args.scheme,
             "--budget",
             str(budget),
             "--output",
@@ -179,7 +186,7 @@ def main() -> int:
     # Training timings and model sizes are read from persisted artifacts.
     budget_results = {}
     for budget in BUDGETS:
-        directory = budget_model_dir(budget)
+        directory = budget_model_dir(budget, args.models_dir, args.scheme)
         meta = read_json(directory / "model_meta.json")
         joblib_files = sorted(directory.glob("*.joblib"))
         joblib_size = int(sum(path.stat().st_size for path in joblib_files))
@@ -222,7 +229,7 @@ def main() -> int:
             ],
         }
     payload = {
-        "scheme": "B0",
+        "scheme": args.scheme,
         "created_at": started,
         "finished_at": now_iso(),
         "environment": environment_info(),
@@ -231,14 +238,15 @@ def main() -> int:
             "cpu_only": True,
             "latency_data": "in-memory raw validation cycles",
             "latency_excludes": ["disk I/O", "prediction DataFrame construction", "UI rendering"],
-            "memory_measurement": "process peak working set (psutil); each budget trained/measured in a fresh process",
+            "memory_measurement": "process peak working set (psutil); inference runs in a fresh process per budget",
             "model_size": "sum of four compressed .joblib files; all_files also includes metadata/CSV",
             "training_time": "measured while training features+four forests and persisted in model_meta.json",
             "test_split_used": False,
         },
         "budgets": budget_results,
     }
-    write_json(BENCHMARK_DIR / "performance_b0.json", payload)
+    json_path = args.output_dir / f"performance_{key}.json"
+    write_json(json_path, payload)
 
     rows = []
     for budget in BUDGETS:
@@ -261,7 +269,7 @@ def main() -> int:
             ]
         )
     md = [
-        "# 同机性能测量（B0）",
+        f"# 同机性能测量（{args.scheme}）",
         "",
         f"生成时间：{payload['finished_at']}",
         "",
@@ -287,16 +295,16 @@ def main() -> int:
         "",
         "## 说明与边界",
         "",
-        "- 单周期时延包含 14 路原始信号前缀统计量的计算、168 维模型输入的生成和四次随机森林推断；不包含读取文本文件或图表渲染。",
+        "- 单周期时延包含 14 路原始信号前缀特征计算、模型输入生成和四次随机森林推断。计时不含文本文件读取和图表渲染。",
         "- 若实际回放界面按源时间逐点刷新曲线，界面刷新的开销需由丙在真实回放中单独测量；模型推断本身只依赖源周期前缀，不依赖回放倍率。",
         "- 本测量使用验证集周期，未使用测试集。",
         "- 这些耗时只代表本机/本环境，不用于和其他小组的绝对速度排名。",
         "",
-        f"机器可读结果：`{BENCHMARK_DIR / 'performance_b0.json'}`。",
+        f"机器可读结果见 `{json_path}`。",
     ]
-    (BENCHMARK_DIR / "performance_b0.md").write_text("\n".join(md), encoding="utf-8")
+    (args.output_dir / f"performance_{key}.md").write_text("\n".join(md), encoding="utf-8")
     print(json.dumps(payload["budgets"], ensure_ascii=False, indent=2))
-    print(f"Written {BENCHMARK_DIR / 'performance_b0.json'}")
+    print(f"Written {json_path}")
     return 0
 
 

@@ -1,0 +1,183 @@
+{
+  "scheme": "B2",
+  "frozen_at": "2026-12-24T09:13:34+08:00",
+  "config": {
+    "seed": 2026,
+    "budgets": [
+      10,
+      30,
+      60
+    ],
+    "features": {
+      "stats": [
+        "mean",
+        "std",
+        "min",
+        "max",
+        "rms",
+        "trend"
+      ],
+      "include_missing_indicators": true,
+      "segments": 2
+    },
+    "preprocessing": {
+      "near_constant_abs_tol": 1e-08,
+      "near_constant_rel_tol": 1e-08,
+      "degenerate_scale_tol": 1e-12
+    },
+    "model": {
+      "type": "random_forest",
+      "n_estimators": 300,
+      "max_features": 0.5,
+      "min_samples_leaf": 1,
+      "max_depth": null,
+      "class_weight": null,
+      "n_jobs": 4,
+      "random_state": 2026
+    },
+    "fusion": {
+      "valve_10": 1,
+      "missing_fs1_10": 2,
+      "accumulator_60_history": 1
+    },
+    "fusion_code_sha256": "4290e71f554e5b960146e8affe0b3e46b824aae930ae240e65fb0576992accd0"
+  },
+  "config_sha256": "fbff0f84c582351bf44c21f753fcc4ecfbb0c9c2602be3b428e5b1d61429c3d2",
+  "config_path": "configs\\b2.yaml",
+  "manifest_sha256": "872930a4f9946dc2d68597667597d77869957ca4385494f692703d1197c71d03",
+  "manifest_path": "data\\processed\\manifest.csv",
+  "budgets": [
+    10,
+    30,
+    60
+  ],
+  "model_artifacts": {
+    "budget_10/preprocessor.json": {
+      "path": "outputs\\models\\b2\\budget_10\\preprocessor.json",
+      "sha256": "7dcb8190b69874222c5940c867ef0a4724f60397666bed45d55d133366806f12",
+      "size_bytes": 52671
+    },
+    "budget_10/model_meta.json": {
+      "path": "outputs\\models\\b2\\budget_10\\model_meta.json",
+      "sha256": "8f929729570b4bde82aa4df25fbe70c1ed264a553d0e10af7915fc0b27b26da8",
+      "size_bytes": 22884
+    },
+    "budget_10/cooler.joblib": {
+      "path": "outputs\\models\\b2\\budget_10\\cooler.joblib",
+      "sha256": "780e3551199f24821452932a757fe6a823bda353a4e8c3cab35558b800b3eca9",
+      "size_bytes": 46193
+    },
+    "budget_10/valve.joblib": {
+      "path": "outputs\\models\\b2\\budget_10\\valve.joblib",
+      "sha256": "9563810e34f9d2e4434923e765ef2c68060d6c0cd0b30132717cc7487779ee1a",
+      "size_bytes": 50728
+    },
+    "budget_10/pump.joblib": {
+      "path": "outputs\\models\\b2\\budget_10\\pump.joblib",
+      "sha256": "6a1043961cd5a6f21ea6a54a99fc7e11a0d7b63d5fb3fbd57e843f69100e4db9",
+      "size_bytes": 344670
+    },
+    "budget_10/accumulator.joblib": {
+      "path": "outputs\\models\\b2\\budget_10\\accumulator.joblib",
+      "sha256": "55f771c1152b640d604df64c495d656ac419bd3b456c40df895e4223c5e44dc4",
+      "size_bytes": 564283
+    },
+    "budget_30/preprocessor.json": {
+      "path": "outputs\\models\\b2\\budget_30\\preprocessor.json",
+      "sha256": "97996ad64b1e089d71bd92bc45b9a9c07c5d7e22bf7591190891576ab5ba5952",
+      "size_bytes": 52777
+    },
+    "budget_30/model_meta.json": {
+      "path": "outputs\\models\\b2\\budget_30\\model_meta.json",
+      "sha256": "42a89de9d3acc9e3ef4eaaa0b2e7acb9686de443fe6800045f07c656795f037e",
+      "size_bytes": 22883
+    },
+    "budget_30/cooler.joblib": {
+      "path": "outputs\\models\\b2\\budget_30\\cooler.joblib",
+      "sha256": "c95fdf3e71c39e23798bcc4e39fada507c367cb0022f36733cfc9e87b9427092",
+      "size_bytes": 40678
+    },
+    "budget_30/valve.joblib": {
+      "path": "outputs\\models\\b2\\budget_30\\valve.joblib",
+      "sha256": "da0b7535d5eea145a61eb4b10bdf7e107270fbd6bbe63a6d69cde33f1527168c",
+      "size_bytes": 414679
+    },
+    "budget_30/pump.joblib": {
+      "path": "outputs\\models\\b2\\budget_30\\pump.joblib",
+      "sha256": "04a7a7799dc7e8c44ea4e8dd597bf419ac1b6eb3651b3ae86b965813fc7269ab",
+      "size_bytes": 134144
+    },
+    "budget_30/accumulator.joblib": {
+      "path": "outputs\\models\\b2\\budget_30\\accumulator.joblib",
+      "sha256": "8c71681b9395db0e226507e86ff5442672a3dd52d2bd1892fd3542b551e7b651",
+      "size_bytes": 630757
+    },
+    "budget_60/preprocessor.json": {
+      "path": "outputs\\models\\b2\\budget_60\\preprocessor.json",
+      "sha256": "eea84a4cf35f8eeefe5da65b42921724558aab3e275acb0dc30ee7924667187c",
+      "size_bytes": 52769
+    },
+    "budget_60/model_meta.json": {
+      "path": "outputs\\models\\b2\\budget_60\\model_meta.json",
+      "sha256": "fa7ea82b70d52c63a136a0e8e7fd29bc73c9ac5af7e36f4a56556188a53688cb",
+      "size_bytes": 22884
+    },
+    "budget_60/cooler.joblib": {
+      "path": "outputs\\models\\b2\\budget_60\\cooler.joblib",
+      "sha256": "3006569a9fa01ba8e9630bca0cc43947d441431ca9522b285a6a9689099b73ba",
+      "size_bytes": 32131
+    },
+    "budget_60/valve.joblib": {
+      "path": "outputs\\models\\b2\\budget_60\\valve.joblib",
+      "sha256": "9505b7bfba31200cbe1d9589316c1021c91825a8f55062940d0f0c1c8785c91d",
+      "size_bytes": 539503
+    },
+    "budget_60/pump.joblib": {
+      "path": "outputs\\models\\b2\\budget_60\\pump.joblib",
+      "sha256": "6a4dfed30d706419260d77073d674f630cecc2a4e7e99dfe48b15333de3a8f0e",
+      "size_bytes": 123857
+    },
+    "budget_60/accumulator.joblib": {
+      "path": "outputs\\models\\b2\\budget_60\\accumulator.joblib",
+      "sha256": "6841e5046234387e440989486c7f97228b22ea7502dd8b8c34208a480fa4424f",
+      "size_bytes": 578152
+    }
+  },
+  "validation_metrics_path": "outputs\\metrics\\metrics_b2_fused_val.json",
+  "validation_metrics_sha256": "811014a803ec7cf7f42a4b68d7c3995e57b50f4400ece34a6a3967f529eed11a",
+  "validation_summary_used_for_diagnostics_only": {
+    "10": {
+      "average_macro_f1": 0.8879371355803557,
+      "strict_joint_accuracy": 0.6525096525096525,
+      "by_component_macro_f1": {
+        "cooler": 0.8100251222075131,
+        "valve": 1.0,
+        "pump": 0.9151812896555893,
+        "accumulator": 0.8265421304583206
+      }
+    },
+    "30": {
+      "average_macro_f1": 0.9070075316923492,
+      "strict_joint_accuracy": 0.7065637065637066,
+      "by_component_macro_f1": {
+        "cooler": 0.8087983670192376,
+        "valve": 0.9957261913241684,
+        "pump": 0.9564842066731533,
+        "accumulator": 0.8670213617528372
+      }
+    },
+    "60": {
+      "average_macro_f1": 0.9229565193289563,
+      "strict_joint_accuracy": 0.7297297297297297,
+      "by_component_macro_f1": {
+        "cooler": 0.8031157938559055,
+        "valve": 0.9914748508098892,
+        "pump": 0.9861728840874818,
+        "accumulator": 0.9110625485625485
+      }
+    }
+  },
+  "test_labels_used_in_freeze": false,
+  "freeze_notes": "Experiment configuration and models frozen after validation.",
+  "perturbation_sha256": "02b1d869349dab49a924ff2c8b7201d893d8b75f059543511350f6488f1aee17"
+}

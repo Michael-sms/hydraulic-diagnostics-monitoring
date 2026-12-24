@@ -1,0 +1,59 @@
+{
+  "scheme": "B2",
+  "fusion": {
+    "valve_10": 1,
+    "missing_fs1_10": 2,
+    "accumulator_60_history": 1
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 16,
+    "memory_gb": 15.8,
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit_learn": "1.5.1",
+    "scipy": "1.13.1",
+    "joblib": "1.4.2",
+    "matplotlib": "3.9.2",
+    "psutil": "5.9.8",
+    "pyyaml": "6.0.1"
+  },
+  "checked_validation_cycles": {
+    "original": 518,
+    "noise005": 6,
+    "noise010": 6,
+    "mask_fs1": 6,
+    "mask_fs1_fs2": 6
+  },
+  "scope": "Original input, one cycle at a time. Includes features, preprocessing, forests, probability fusion and prediction frame. Excludes IO, alarms and UI.",
+  "latency_ms": {
+    "10": {
+      "n": 518,
+      "mean_ms": 33.79153629493429,
+      "p50_ms": 31.85674996348098,
+      "p95_ms": 51.99607002432458,
+      "min_ms": 18.339000060223043,
+      "max_ms": 65.24090003222227
+    },
+    "30": {
+      "n": 518,
+      "mean_ms": 33.812450578312195,
+      "p50_ms": 32.42520004278049,
+      "p95_ms": 50.899425003444755,
+      "min_ms": 19.000599975697696,
+      "max_ms": 91.35150001384318
+    },
+    "60": {
+      "n": 518,
+      "mean_ms": 34.388028376944305,
+      "p50_ms": 32.78060001321137,
+      "p95_ms": 54.33503997046498,
+      "min_ms": 18.801099970005453,
+      "max_ms": 67.66499998047948
+    }
+  },
+  "peak_working_set_bytes": 263131136
+}

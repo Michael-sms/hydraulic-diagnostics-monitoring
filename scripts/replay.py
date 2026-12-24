@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Replay one or more hydraulic cycles with the existing CPU B0 models."""
+"""Replay hydraulic cycles with B0 or optionally fused B1/B2 models."""
 
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from hydraulic_diag.constants import (
     SIGNAL_INFO,
 )
 from hydraulic_diag.data import load_signals
+from hydraulic_diag.fusion import FusionWeights, PrefixFusion
 from hydraulic_diag.models import B0Bundle
 from hydraulic_diag.perturbations import build_condition_data
 
@@ -53,13 +54,16 @@ def replay_cycle(
     condition: str,
     speed: float,
     no_wait: bool,
+    fusion_weights: FusionWeights | None = None,
 ) -> None:
     cycle, missing = build_condition_data(
         signals, [cycle_id], condition, train_channel_std={}
     )
     fs1_missing = bool(missing[0, CHANNEL_INDEX["FS1"]])
     frames = []
-    print(f"\n=== B0 周期 {cycle_id} | 缺失传感器: {'FS1' if fs1_missing else '无'} ===", flush=True)
+    fusion = PrefixFusion(fusion_weights) if fusion_weights is not None else None
+    name = bundles[10].meta["scheme"] + (" 融合" if fusion else "")
+    print(f"\n=== {name} 周期 {cycle_id} | 缺失传感器: {'FS1' if fs1_missing else '无'} ===", flush=True)
     started = time.monotonic()
     for count, seconds in enumerate(ALARM_TIMES, start=1):
         if not no_wait:
@@ -72,7 +76,8 @@ def replay_cycle(
         bundle = bundles[seconds]
         features = bundle.extractor.extract(prefix, missing_mask=missing)
         frame = bundle.prediction_frame(
-            features, [cycle_id], condition=condition, split="replay", missing_mask=missing
+            features, [cycle_id], condition=condition, split="replay", missing_mask=missing,
+            fusion=fusion,
         )
         frames.append(frame)
         # The offline rule also accepts a prefix of the diagnosis times.
@@ -106,6 +111,8 @@ def replay_cycle(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheme", choices=["B0", "B1", "B2"], default="B0")
+    parser.add_argument("--fusion", action="store_true", help="apply B1/B2 prefix fusion")
     parser.add_argument("--cycle", type=int, nargs="+", required=True, help="one or more 1-based cycle IDs")
     parser.add_argument("--speed", type=float, default=1.0, help="playback speed (default: 1)")
     parser.add_argument("--no-wait", action="store_true", help="show all replay steps immediately")
@@ -113,6 +120,9 @@ def main() -> int:
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
     parser.add_argument("--models-dir", type=Path, default=MODELS_DIR)
     args = parser.parse_args()
+    if args.fusion and args.scheme == "B0":
+        parser.error("--fusion requires --scheme B1 or B2")
+    weights = FusionWeights.load() if args.fusion else None
     if not math.isfinite(args.speed) or args.speed <= 0:
         parser.error("--speed must be a positive finite number")
     try:
@@ -121,13 +131,16 @@ def main() -> int:
         for cycle_id in args.cycle:
             if not 1 <= cycle_id <= cycle_count:
                 parser.error(f"--cycle {cycle_id} is outside 1–{cycle_count}")
-        bundles = {seconds: B0Bundle(seconds, args.models_dir) for seconds in ALARM_TIMES}
+        bundles = {
+            seconds: B0Bundle(seconds, args.models_dir, scheme=args.scheme)
+            for seconds in ALARM_TIMES
+        }
     except FileNotFoundError as exc:
         parser.exit(1, f"回放输入缺失: {exc}\n")
 
     condition = "mask_fs1" if args.mask_fs1 else "original"
     for cycle_id in args.cycle:
-        replay_cycle(cycle_id, signals, bundles, condition, args.speed, args.no_wait)
+        replay_cycle(cycle_id, signals, bundles, condition, args.speed, args.no_wait, weights)
     return 0
 
 

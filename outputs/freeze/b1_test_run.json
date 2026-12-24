@@ -1,0 +1,10 @@
+{
+  "scheme": "B1",
+  "test_evaluation_finished_at": "2026-12-24T09:13:46+08:00",
+  "freeze_record": "D:\\Homework\\hydraulic-diagnostics-monitoring\\outputs\\freeze\\b1_freeze.json",
+  "freeze_record_sha256": "5dccb8b9027e0fa091810c366a7a13bfa9aae15cc8cc19f86bc6b229f7dd1911",
+  "metrics_sha256": "9314ee0449bc91a597dd27d73948fb72063f760079adf1354e5cd80f772600b6",
+  "alarms_sha256": "679ec25008d9f2d263cd53cd3c243e55d7f248ea06264455203f2dbe79577cf7",
+  "predictions_sha256": "63838be8a6da8de188f45f3071dc58df7e14ddd21414db2829618e2130b0ef03",
+  "test_evaluations_recorded": 1
+}

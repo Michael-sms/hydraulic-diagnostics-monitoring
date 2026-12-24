@@ -4,13 +4,39 @@ __pycache__/
 .pytest_cache/
 .venv/
 .venv-b0/
-outputs/verify-b0/
+.ruff_cache/
+.mypy_cache/
 
 # Raw/public data and regenerable caches
 data/raw/
 data/cache/
 data/_download/
 outputs/features/
+/outputs/verify-b0/
+/outputs/benchmark/validation/workers/
+/outputs/alarms/alarms_b[12]_val.json
+/outputs/alarms/alarms_b[12]_fused_val.json
+
+# Local documents and editor settings
+/personal/
+/private/
+/local/
+/个人文档/
+/docx/*
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.[pP][dD][fF]
+*.[xX][lL][sS][xX]
+*.[pP][pP][tT][xX]
+!/docx/A-baseline.docx
+!/docx/B-experiments.docx
+!/docx/C-system.docx
+~$*
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
 
 # OS/editor noise
 .DS_Store

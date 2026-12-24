@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from hydraulic_diag.constants import CHANNELS, SIGNAL_INFO
 from hydraulic_diag.data import load_manifest, load_signals
@@ -96,3 +97,28 @@ def test_future_samples_do_not_affect_prefix_features():
     np.testing.assert_array_equal(
         extractor.extract(base), extractor.extract(tampered)
     )
+
+
+@pytest.mark.parametrize(("segments", "means"), [(2, [2, 7]), (4, [1, 4, 6.5, 8.5])])
+def test_segmented_prefix_and_missing_flags(segments, means):
+    signals = {
+        channel: np.arange(60 * SIGNAL_INFO[channel]["fs"])[None, :]
+        for channel in CHANNELS
+    }
+    extractor = B0FeatureExtractor(10, segments=segments)
+    features = extractor.extract(signals)
+    np.testing.assert_array_equal(features[:, :84], B0FeatureExtractor(10).extract(signals))
+    for index, mean in enumerate(means, start=1):
+        assert features[0, extractor.raw_feature_names.index(f"TS4_mean_seg{index}")] == mean
+
+    for channel, samples in signals.items():
+        samples[:, 10 * SIGNAL_INFO[channel]["fs"]:] = -999
+    np.testing.assert_array_equal(extractor.extract(signals), features)
+
+    mask = np.array([channel == "TS4" for channel in CHANNELS])
+    masked = extractor.extract(signals, missing_mask=mask)
+    expected_missing = np.array([name.startswith("TS4_") for name in extractor.raw_feature_names])
+    np.testing.assert_array_equal(np.isnan(masked[0]), expected_missing)
+    prep = B0Preprocessor(budgets=10, segments=segments).fit(features)
+    restored = B0Preprocessor.from_dict(prep.to_dict())
+    np.testing.assert_array_equal(restored.transform(masked)[0, features.shape[1]:], expected_missing)

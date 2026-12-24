@@ -1,9 +1,5 @@
 #!/usr/bin/env python
-"""Merge B0/B1/B2 test metrics into the final comparison tables.
-
-Run this after member B has produced frozen B1/B2 test metrics.  Missing
-schemes remain visibly marked as pending; no values are fabricated.
-"""
+"""Merge validation or formal test metrics into B0/B1/B2 comparison tables."""
 
 from __future__ import annotations
 
@@ -18,6 +14,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from hydraulic_diag.constants import (
+    BUDGETS,
     CONDITION_INFO,
     CONDITION_ORDER,
     METRICS_DIR,
@@ -99,6 +96,37 @@ def main() -> int:
         encoding="utf-8-sig",
     )
 
+    budget_rows = []
+    stability_rows = []
+    for scheme, payload in loaded.items():
+        original = payload["metrics"]["original"] if payload else {}
+        for budget in BUDGETS:
+            diagnosis = original.get("diagnosis", {}).get(str(budget), {})
+            budget_rows.append({
+                "scheme": scheme,
+                "budget": budget,
+                "average_macro_f1": diagnosis.get("average_macro_f1", ""),
+                "strict_joint_accuracy": diagnosis.get("strict_joint_accuracy", ""),
+            })
+        for stable in ("0", "1"):
+            stratum = original.get("stability", {}).get(stable, {})
+            diagnosis = stratum.get("diagnosis", {}).get("60", {})
+            stability_rows.append({
+                "scheme": scheme,
+                "stable": stable,
+                "n_cycles": stratum.get("n_cycles", ""),
+                "average_macro_f1": diagnosis.get("average_macro_f1", ""),
+                "strict_joint_accuracy": diagnosis.get("strict_joint_accuracy", ""),
+            })
+    budget_frame = pd.DataFrame(budget_rows)
+    stability_frame = pd.DataFrame(stability_rows)
+    for label, frame in [("budgets", budget_frame), ("stability", stability_frame)]:
+        frame.to_csv(
+            args.output_dir / f"comparison_{label}_{args.split}.csv",
+            index=False,
+            encoding="utf-8-sig",
+        )
+
     lines = [
         f"# B0/B1/B2 对照（{args.split}）",
         "",
@@ -110,7 +138,15 @@ def main() -> int:
         "",
         condition_frame.to_markdown(index=False),
         "",
-        "缺失方案显示为空；没有用占位数字代替真实结果。",
+        "## 原始输入三种观测时长",
+        "",
+        budget_frame.to_markdown(index=False),
+        "",
+        "## 原始输入 60 s 稳定性分层",
+        "",
+        stability_frame.to_markdown(index=False),
+        "",
+        "空白单元格表示暂无结果。",
     ]
     (args.output_dir / f"comparison_{args.split}.md").write_text(
         "\n".join(lines), encoding="utf-8"

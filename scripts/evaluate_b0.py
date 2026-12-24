@@ -43,6 +43,7 @@ from hydraulic_diag.constants import (
     SEED,
 )
 from hydraulic_diag.data import load_manifest, load_signals
+from hydraulic_diag.fusion import FusionWeights, PrefixFusion
 from hydraulic_diag.evaluation import (
     alarm_records_dataframe,
     evaluate_predictions,
@@ -96,6 +97,9 @@ def generate_b0_predictions(
     split: str,
     models_dir: Path,
     seed: int = SEED,
+    *,
+    scheme: str = "B0",
+    fusion_weights: FusionWeights | None = None,
 ) -> pd.DataFrame:
     cycle_ids = manifest.loc[
         manifest["split"] == split, "cycle_id"
@@ -103,11 +107,12 @@ def generate_b0_predictions(
     if cycle_ids.size == 0:
         raise ValueError(f"no cycles for split {split!r}")
     bundles = {
-        int(budget): B0Bundle(budget=int(budget), models_dir=models_dir)
+        int(budget): B0Bundle(budget=int(budget), models_dir=models_dir, scheme=scheme)
         for budget in budgets
     }
     frames = []
     for condition in conditions:
+        fusion = PrefixFusion(fusion_weights) if fusion_weights is not None else None
         print(f"  condition {condition}:", flush=True)
         conditioned_signals, missing_mask = build_condition_data(
             signals=signals,
@@ -128,8 +133,8 @@ def generate_b0_predictions(
                 cycle_ids=cycle_ids,
                 condition=condition,
                 split=split,
-                scheme="B0",
                 missing_mask=missing_mask,
+                fusion=fusion,
             )
             frames.append(frame)
         del conditioned_signals

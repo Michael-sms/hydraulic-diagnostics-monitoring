@@ -1,0 +1,4 @@
+# Relative weights of previously observed probabilities. Current weight = 1.
+valve_10: 1
+missing_fs1_10: 2
+accumulator_60_history: 1

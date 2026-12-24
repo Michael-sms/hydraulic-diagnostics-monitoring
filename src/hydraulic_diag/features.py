@@ -39,6 +39,7 @@ class B0FeatureExtractor:
         budget_seconds: int,
         channels: Iterable[str] = CHANNELS,
         stats: Iterable[str] = FEATURE_STATS,
+        segments: int = 0,
     ) -> None:
         self.budget = int(budget_seconds)
         self.channels = list(channels)
@@ -49,8 +50,16 @@ class B0FeatureExtractor:
             )
         if self.budget not in (10, 30, 60):
             raise ValueError("budget must be one of 10, 30, 60 seconds")
-        self.raw_feature_names = [
+        if segments not in (0, 2, 4):
+            raise ValueError("segments must be 0, 2 or 4")
+        self.segments = segments
+        global_names = [
             f"{channel}_{stat}" for channel in self.channels for stat in self.stats
+        ]
+        self.raw_feature_names = global_names + [
+            f"{name}_seg{segment + 1}"
+            for segment in range(segments)
+            for name in global_names
         ]
         self.channel_slices = {
             channel: slice(i * len(self.stats), (i + 1) * len(self.stats))
@@ -101,7 +110,7 @@ class B0FeatureExtractor:
                 )
 
         features = np.full(
-            (n_selected, n_channels * len(self.stats)), np.nan, dtype=np.float64
+            (n_selected, len(self.raw_feature_names)), np.nan, dtype=np.float64
         )
 
         for channel_index, channel in enumerate(self.channels):
@@ -117,22 +126,31 @@ class B0FeatureExtractor:
             if not valid.any():
                 continue
             x = raw[valid]
-            mean = x.mean(axis=1)
-            std = x.std(axis=1)
-            minimum = x.min(axis=1)
-            maximum = x.max(axis=1)
-            rms = np.sqrt(np.mean(x * x, axis=1))
-            t = np.arange(n_samples, dtype=np.float64) / fs
-            t_centered = t - t.mean()
-            denominator = float(np.dot(t_centered, t_centered))
-            if denominator > 0.0:
-                trend = (x - mean[:, None]) @ t_centered / denominator
-            else:  # pragma: no cover - impossible for budgets >= 10 s
-                trend = np.zeros_like(mean)
-            block = np.column_stack([mean, std, minimum, maximum, rms, trend])
-            features[valid, self.channel_slices[channel]] = block
+            windows = [x]
+            if self.segments:
+                # Split the visible prefix, distributing leftover samples across
+                # the first segments when budget * sample rate is indivisible.
+                windows.extend(np.array_split(x, self.segments, axis=1))
+            for index, window in enumerate(windows):
+                start = (index * n_channels + channel_index) * len(self.stats)
+                features[valid, start : start + len(self.stats)] = _statistics(window, fs)
 
         return features
+
+
+def _statistics(x: np.ndarray, fs: float) -> np.ndarray:
+    mean = x.mean(axis=1)
+    t = np.arange(x.shape[1], dtype=np.float64) / fs
+    t_centered = t - t.mean()
+    denominator = float(np.dot(t_centered, t_centered))
+    trend = (
+        (x - mean[:, None]) @ t_centered / denominator
+        if denominator > 0.0 else np.zeros_like(mean)
+    )
+    return np.column_stack([
+        mean, x.std(axis=1), x.min(axis=1), x.max(axis=1),
+        np.sqrt(np.mean(x * x, axis=1)), trend,
+    ])
 
 
 class B0Preprocessor:
@@ -145,6 +163,7 @@ class B0Preprocessor:
         near_constant_rel_tol: float = 1e-8,
         degenerate_scale_tol: float = 1e-12,
         include_missing_indicators: bool = True,
+        segments: int = 0,
     ) -> None:
         self.budget = int(budgets)
         self.near_constant_abs_tol = float(near_constant_abs_tol)
@@ -152,9 +171,9 @@ class B0Preprocessor:
         self.degenerate_scale_tol = float(degenerate_scale_tol)
         self.include_missing_indicators = bool(include_missing_indicators)
         self.channels = list(CHANNELS)
-        self.raw_feature_names = [
-            f"{channel}_{stat}" for channel in self.channels for stat in FEATURE_STATS
-        ]
+        self.segments = segments
+        extractor = B0FeatureExtractor(self.budget, segments=segments)
+        self.raw_feature_names = extractor.raw_feature_names
         self.missing_feature_names = [
             f"{name}__missing" for name in self.raw_feature_names
         ]
@@ -270,6 +289,7 @@ class B0Preprocessor:
         self._check_fitted()
         return {
             "budget_seconds": self.budget,
+            "segments": self.segments,
             "raw_feature_names": self.raw_feature_names,
             "missing_feature_names": (
                 self.missing_feature_names if self.include_missing_indicators else []
@@ -302,6 +322,7 @@ class B0Preprocessor:
             near_constant_rel_tol=data.get("near_constant_rel_tol", 1e-8),
             degenerate_scale_tol=data.get("degenerate_scale_tol", 1e-12),
             include_missing_indicators=data.get("include_missing_indicators", True),
+            segments=data.get("segments", 0),
         )
         if obj.raw_feature_names != data["raw_feature_names"]:
             raise ValueError("feature order in preprocessor JSON does not match B0")
